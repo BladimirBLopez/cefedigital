@@ -47,7 +47,7 @@ export default async function Resumen() {
       from pedidos where estado in ('pagado', 'entregado')
     ), h as (select (now() at time zone 'America/La_Paz')::date as d)
     select
-      (select count(*)::int from productos where activo) as productos,
+      (select count(distinct coalesce('j'||central_one_family_id,'p'||id))::int from productos where activo) as productos,
       (select count(*)::int from pedidos where estado = 'pendiente') as pendientes,
       (select count(*)::int from pedidos where estado = 'pagado') as por_entregar,
       (select coalesce(sum(total), 0)::float from v, h where v.dia = h.d) as hoy,

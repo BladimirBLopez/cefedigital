@@ -45,22 +45,22 @@ export default async function Productos({ searchParams }) {
   const vencen = (p) => ["vencido", "pronto"].includes(estadoVence(p.vence).clave);
 
   const [conteo] = await sql`
-    select count(*)::int as total,
-           count(*) filter (where activo)::int as venta,
-           count(*) filter (where not activo)::int as oculto,
-           count(*) filter (where proveedor is null)::int as propio,
-           count(*) filter (where proveedor = 'streamzone')::int as streamzone,
+    select count(distinct coalesce('j'||central_one_family_id,'p'||id))::int as total,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where activo)::int as venta,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where not activo)::int as oculto,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where proveedor is null)::int as propio,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where proveedor = 'streamzone')::int as streamzone,
            count(distinct central_one_family_id) filter (where proveedor = 'central_one')::int as central_one
     from productos`;
   const conVence = await sql`select vence::text as vence from productos where vence is not null`;
   const [alertas] = await sql`
     select
-      count(*) filter (where activo and proveedor is not null and not proveedor_disponible)::int as sin_stock,
-      count(*) filter (where activo and (
+      count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where activo and proveedor is not null and not proveedor_disponible)::int as sin_stock,
+      count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where activo and (
         (proveedor = 'streamzone' and costo_proveedor_bs > 0 and precio < costo_proveedor_bs)
         or (proveedor = 'central_one' and costo_proveedor_bs_central_one > 0 and precio < costo_proveedor_bs_central_one)
       ))::int as bajo_costo,
-      count(*) filter (where activo and (precio is null or precio <= 0))::int as sin_precio
+      count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where activo and (precio is null or precio <= 0))::int as sin_precio
     from productos`;
   const categoriasProductos = await sql`
     select distinct coalesce(categoria, 'Sin categoría') as categoria from productos`;

@@ -11,12 +11,12 @@ export default async function Diagnostico() {
   await asegurarEsquema();
 
   const [t] = await sql`
-    select count(*)::int as total,
-           count(*) filter (where activo)::int as venta,
-           count(*) filter (where proveedor is null)::int as propios,
-           count(*) filter (where proveedor = 'streamzone')::int as streamzone,
-           count(*) filter (where proveedor = 'central_one')::int as central_one,
-           count(*) filter (where precio_manual)::int as manuales
+    select count(distinct coalesce('j'||central_one_family_id,'p'||id))::int as total,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where activo)::int as venta,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where proveedor is null)::int as propios,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where proveedor = 'streamzone')::int as streamzone,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where proveedor = 'central_one')::int as central_one,
+           count(distinct coalesce('j'||central_one_family_id,'p'||id)) filter (where precio_manual)::int as manuales
     from productos`;
 
   const sync = await sql`
