@@ -10,6 +10,7 @@ import Interruptor from "@/components/Interruptor";
 import EstrellaDestacado from "@/components/EstrellaDestacado";
 import PrecioPaquete from "@/components/PrecioPaquete";
 import InterruptorJuego from "@/components/InterruptorJuego";
+import PaquetesJuego from "@/components/PaquetesJuego";
 import { guardarFichaJuego } from "@/app/admin/acciones-juego-ficha";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +63,7 @@ export default async function FichaJuego({ params, searchParams }) {
     order by 1, 2`;
 
   const paquetes = await sql`
-    select id, nombre, activo, destacado, proveedor_disponible,
+    select id, nombre, activo, destacado, proveedor_disponible, coalesce(central_one_category, 'otro') as seccion,
            coalesce(central_one_region, 'General') as region,
            precio::float as precio,
            costo_proveedor_bs_central_one::float as costo,
@@ -115,6 +116,11 @@ export default async function FichaJuego({ params, searchParams }) {
         {sp?.ok && <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Cambios guardados.</p>}
         {ERRORES[sp?.error] && <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{ERRORES[sp.error]}</p>}
 
+        <section className={tarjeta + " mb-4"}>
+          <h2 className={titulo}>Paquetes</h2>
+          <PaquetesJuego paquetes={paquetes} />
+        </section>
+
         <form action={guardarFichaJuego} className="mb-4 space-y-4">
           <input type="hidden" name="familia_id" value={id} />
           <section className={tarjeta}>
@@ -123,51 +129,7 @@ export default async function FichaJuego({ params, searchParams }) {
             <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
             <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
           </section>
-          <section className={tarjeta}>
-            <h2 className={titulo}>Paquetes</h2>
-            {(() => {
-              const NOMBRES = { gaming_topup: "Recargas", gift_card: "Tarjetas de regalo", otro: "Otro" };
-              const ruta = "/admin/juegos/" + encodeURIComponent(id) + "/paquetes";
-              const secs = [...new Set(resumen.map((x) => x.seccion))];
-              const variasRegiones = new Set(resumen.map((x) => x.region)).size > 1;
-              const bsf = (n) => (n ? "Bs " + Number(n).toFixed(2) : "—");
-              return (
-                <div className="space-y-3">
-                  {secs.map((sec) => {
-                    const filas = resumen.filter((x) => x.seccion === sec);
-                    const tot = filas.reduce((a, x) => a + x.total, 0);
-                    const ven = filas.reduce((a, x) => a + x.venta, 0);
-                    const precios = filas.map((x) => x.desde).filter((n) => n > 0);
-                    const desde = precios.length ? Math.min(...precios) : 0;
-                    const q = "?s=" + encodeURIComponent(sec);
-                    return (
-                      <div key={sec} className="rounded-xl border border-neutral-200 p-3">
-                        {secs.length > 1 && (
-                          <Link href={ruta + q} className="mb-1 block text-sm font-semibold text-marino">{NOMBRES[sec] || sec}</Link>
-                        )}
-                        <p className="text-xs text-neutral-600">{tot} paquetes · {ven} a la venta · desde {bsf(desde)}</p>
-                        {variasRegiones && (
-                          <ul className="mt-2 divide-y divide-neutral-100">
-                            {filas.map((x) => (
-                              <li key={x.region}>
-                                <Link href={ruta + q + "&r=" + encodeURIComponent(x.region)} className="flex items-center justify-between gap-2 py-1.5 text-xs">
-                                  <span className="font-medium text-neutral-800">{x.region}</span>
-                                  <span className="text-neutral-500">{x.total} · {x.venta} a la venta · {bsf(x.desde)}</span>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    );
-                  })}
-                  <Link href={ruta} className="block rounded-xl border border-neutral-300 py-2.5 text-center text-sm font-semibold text-marino">
-                    Ver todos los paquetes ({g.total}) →
-                  </Link>
-                </div>
-              );
-            })()}
-          </section>
+          
           <div className="sticky bottom-0 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
             <button className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
           </div>
