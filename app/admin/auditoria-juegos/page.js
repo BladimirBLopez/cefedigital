@@ -5,7 +5,7 @@ import { asegurarEsquema } from "@/lib/esquema";
 
 export const dynamic = "force-dynamic";
 
-function Tabla({ titulo, filas, debeSerCero = true, max = 40 }) {
+function Tabla({ titulo, filas, debeSerCero = true, max = 60 }) {
   const cols = filas.length ? Object.keys(filas[0]) : [];
   const icono = !debeSerCero ? "📋" : filas.length === 0 ? "✅" : "⚠️";
   return (
@@ -29,7 +29,7 @@ function Tabla({ titulo, filas, debeSerCero = true, max = 40 }) {
               {filas.slice(0, max).map((f, i) => (
                 <tr key={i}>
                   {cols.map((c) => (
-                    <td key={c} style={{ padding: "3px 6px", borderBottom: "1px solid #eee" }}>{String(f[c])}</td>
+                    <td key={c} style={{ padding: "3px 6px", borderBottom: "1px solid #eee", verticalAlign: "top" }}>{String(f[c])}</td>
                   ))}
                 </tr>
               ))}
@@ -64,44 +64,49 @@ export default async function AuditoriaJuegos() {
       and (central_one_family_id is not null or central_one_product_type is not null or central_one_region is not null)
     order by id desc limit 200`;
 
-  const gamesOtros = await sql`
-    select id, nombre, coalesce(proveedor, 'propio') as proveedor, activo from productos
-    where categoria = 'Games' and proveedor is distinct from 'central_one'
-    order by id desc limit 200`;
+  const categorias = await sql`
+    select coalesce(central_one_category, '(vacia)') as categoria_proveedor,
+           coalesce(central_one_product_type, '(vacio)') as tipo,
+           count(distinct central_one_family_id)::int as juegos,
+           count(*)::int as paquetes,
+           (count(*) filter (where activo))::int as activos
+    from productos where proveedor = 'central_one'
+    group by 1, 2 order by 3 desc`;
 
-  const partidos = await sql`
-    select min(central_one_family_name) as juego,
-           count(distinct central_one_family_id)::int as familias,
-           count(*)::int as paquetes
+  const porCategoria = await sql`
+    select coalesce(central_one_category, '(vacia)') as categoria_proveedor,
+           count(distinct central_one_family_id)::int as juegos,
+           string_agg(distinct central_one_family_name, ' · ') as lista_de_juegos
     from productos
     where proveedor = 'central_one' and central_one_family_id is not null
-    group by regexp_replace(lower(central_one_family_name), '[^a-z0-9]', '', 'g')
-    having count(distinct central_one_family_id) > 1
-    order by 3 desc limit 200`;
+    group by 1 order by 2 desc`;
 
-  const nombreAjeno = await sql`
-    select id, central_one_family_name as juego, nombre as paquete from productos
-    where proveedor = 'central_one' and central_one_family_id is not null
-      and position(lower(trim(central_one_family_name)) in lower(nombre)) = 0
-    order by central_one_family_name limit 200`;
-
-  const unPaquete = await sql`
-    select max(central_one_family_name) as juego, max(nombre) as paquete
-    from productos
-    where proveedor = 'central_one' and central_one_family_id is not null
-    group by central_one_family_id
-    having count(*) = 1
-    order by 1 limit 200`;
+  const parecidos = await sql`
+    with f as (
+      select central_one_family_id as id,
+             max(central_one_family_name) as nombre,
+             count(*)::int as paquetes,
+             regexp_replace(lower(max(central_one_family_name)), '[^a-z0-9]', '', 'g') as norm
+      from productos
+      where proveedor = 'central_one' and central_one_family_id is not null
+      group by central_one_family_id
+    )
+    select a.nombre as juego, a.paquetes as paq_a, b.nombre as parecido, b.paquetes as paq_b
+    from f a join f b on a.id < b.id
+      and length(a.norm) >= 5 and length(b.norm) >= 5
+      and (a.norm like b.norm || '%' or b.norm like a.norm || '%')
+    order by a.nombre limit 100`;
 
   const juegos = await sql`
     select max(central_one_family_name) as juego,
+           mode() within group (order by central_one_category) as categoria_proveedor,
            count(*)::int as paquetes,
            (count(*) filter (where activo))::int as activos,
            count(distinct central_one_region)::int as regiones
     from productos
     where proveedor = 'central_one' and central_one_family_id is not null
     group by central_one_family_id
-    order by count(*) desc limit 150`;
+    order by count(*) desc limit 300`;
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 14 }}>
@@ -112,11 +117,10 @@ export default async function AuditoriaJuegos() {
       <Tabla titulo="Resumen" filas={resumen} debeSerCero={false} />
       <Tabla titulo="Paquetes sin juego (salen sueltos)" filas={sinJuego} />
       <Tabla titulo="Con datos de Central One pero otro proveedor" filas={malEtiquetados} />
-      <Tabla titulo="Categoría Games de otros proveedores o propios" filas={gamesOtros} />
-      <Tabla titulo="Mismo juego partido en varias familias" filas={partidos} />
-      <Tabla titulo="Paquetes cuyo nombre no contiene el juego" filas={nombreAjeno} />
-      <Tabla titulo="Juegos con un solo paquete" filas={unPaquete} debeSerCero={false} />
-      <Tabla titulo="Todos los juegos (más paquetes primero)" filas={juegos} debeSerCero={false} max={150} />
+      <Tabla titulo="Categorías y tipos que manda Central One" filas={categorias} debeSerCero={false} />
+      <Tabla titulo="Juegos dentro de cada categoría del proveedor" filas={porCategoria} debeSerCero={false} />
+      <Tabla titulo="Juegos con nombre parecido (posibles duplicados)" filas={parecidos} debeSerCero={false} />
+      <Tabla titulo="Todos los juegos (más paquetes primero)" filas={juegos} debeSerCero={false} max={300} />
     </main>
   );
 }
