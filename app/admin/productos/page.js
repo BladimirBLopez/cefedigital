@@ -83,6 +83,7 @@ export default async function Productos({ searchParams }) {
       and (${estado} <> 'oculto' or not p.activo)
       and (${estado} <> 'vencen' or p.vence is not null)
       and (${prov} = 'todos' or (${prov} = 'propio' and p.proveedor is null) or p.proveedor = ${prov})
+      and (${prov} = 'central_one' or p.proveedor is distinct from 'central_one')
     order by p.id desc
     limit ${estado === "vencen" ? 5000 : POR_PAGINA + 1}
     offset ${estado === "vencen" ? 0 : (pagina - 1) * POR_PAGINA}`;
@@ -90,7 +91,7 @@ export default async function Productos({ searchParams }) {
   const hayMas = estado !== "vencen" && filas.length > POR_PAGINA;
   const lista = estado === "vencen" ? filas.filter(vencen) : filas.slice(0, POR_PAGINA);
 
-  const modoJuegos = prov === "central_one" && !patron && estado !== "vencen" && cats.length === 0;
+  const modoJuegos = prov === "central_one" && estado !== "vencen";
   let juegosAdmin = [];
   let hayMasJuegos = false;
   const paquetesPorJuego = {};
@@ -106,6 +107,7 @@ export default async function Productos({ searchParams }) {
              coalesce((select ji.imagen_url from juegos_imagen ji where ji.familia_id = central_one_family_id limit 1), (array_agg(imagen_url) filter (where imagen_url is not null))[1]) as imagen
       from productos
       where proveedor = 'central_one' and central_one_family_id is not null
+        and (${patron}::text is null or lower(central_one_family_name) like ${patron})
       group by central_one_family_id
       having (${estado} <> 'venta' or count(*) filter (where activo) > 0)
          and (${estado} <> 'oculto' or count(*) filter (where not activo) > 0)
@@ -306,6 +308,16 @@ export default async function Productos({ searchParams }) {
               Publicar los {publicables.length} ocultos de esta página
             </button>
           </ConfirmarForm>
+        )}
+
+        {prov === "todos" && conteo.central_one > 0 && (
+          <Link
+            href={"/admin/productos?prov=central_one" + (q ? "&q=" + encodeURIComponent(q) : "")}
+            className="mb-3 flex items-center justify-between rounded-2xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-800"
+          >
+            <span><b>Central One</b> · {conteo.central_one} juegos y tarjetas</span>
+            <span className="font-semibold">Ver →</span>
+          </Link>
         )}
 
         {modoJuegos && (
