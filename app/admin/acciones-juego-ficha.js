@@ -105,3 +105,31 @@ export async function alternarJuego(formData) {
   revalidatePath("/admin/juegos/" + encodeURIComponent(id));
   return { ok: true, cambiados: r.length, saltados, publicados: c?.publicados || 0, publicables: c?.publicables || 0 };
 }
+
+export async function cambiarNombrePaquete(formData) {
+  await requireAdmin();
+  await asegurarEsquema();
+  const id = Number(formData.get("id"));
+  const nuevo = String(formData.get("nombre") || "").trim().slice(0, 120);
+  if (!Number.isInteger(id)) return { ok: false };
+  const [antes] = await sql`
+    select nombre, nombre_editado from productos
+    where id = ${id} and proveedor = 'central_one'`;
+  if (!antes) return { ok: false };
+  const valor = nuevo && nuevo !== antes.nombre ? nuevo : null;
+  await sql`update productos set nombre_editado = ${valor}::text where id = ${id}`;
+  try {
+    if ((antes.nombre_editado || null) !== valor) {
+      await anotar(
+        "editar",
+        "producto",
+        id,
+        valor
+          ? `Nombre "${antes.nombre_editado || antes.nombre}" → "${valor}"`
+          : `Restauró el nombre original "${antes.nombre}"`
+      );
+    }
+  } catch {}
+  revalidatePath("/admin/productos");
+  return { ok: true, nombre_editado: valor || "" };
+}

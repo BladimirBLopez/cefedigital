@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Interruptor from "@/components/Interruptor";
 import EstrellaDestacado from "@/components/EstrellaDestacado";
 import PrecioPaquete from "@/components/PrecioPaquete";
+import NombrePaquete from "@/components/NombrePaquete";
 
 const ORDEN = ["Recargas", "Membresías", "Pases", "Tarjetas de regalo", "Otros"];
 const REGLAS = [
@@ -90,7 +91,7 @@ export default function PaquetesJuego({ paquetes, juego }) {
           <div key={x.id} className={"rounded-xl border border-neutral-200 p-3 " + (x.activo ? "bg-white" : "bg-neutral-50")}>
             <div className="flex items-start justify-between gap-3">
               <div className={"min-w-0 " + (x.activo ? "" : "opacity-60")}>
-                <p className="break-words text-xs font-semibold text-neutral-800">{limpiar(x.nombre, juego)}</p>
+                <NombrePaquete id={x.id} original={limpiar(x.nombre, juego)} editado={x.nombre_editado || ""} />
                 {regiones.length > 1 && !regVal && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
               </div>
               <div className="flex shrink-0 items-center gap-2">

@@ -43,7 +43,7 @@ export default async function FichaJuego({ params, searchParams }) {
   const logo = logoFila[0]?.imagen_url || "";
 
   const paquetes = await sql`
-    select id, nombre, activo, destacado, proveedor_disponible, coalesce(central_one_category, 'otro') as seccion,
+    select id, nombre, nombre_editado, activo, destacado, proveedor_disponible, coalesce(central_one_category, 'otro') as seccion,
            coalesce(central_one_region, 'General') as region,
            precio::float as precio,
            costo_proveedor_bs_central_one::float as costo,
