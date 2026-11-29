@@ -50,6 +50,16 @@ export default async function FichaJuego({ params, searchParams }) {
 
   const logoFila = await sql`select imagen_url from juegos_imagen where familia_id = ${id}`;
   const logo = logoFila[0]?.imagen_url || "";
+  const resumen = await sql`
+    select coalesce(central_one_category, 'otro') as seccion,
+           coalesce(central_one_region, 'General') as region,
+           count(*)::int as total,
+           count(*) filter (where activo)::int as venta,
+           (min(precio) filter (where precio > 0))::float as desde
+    from productos
+    where proveedor = 'central_one' and central_one_family_id = ${id}
+    group by 1, 2
+    order by 1, 2`;
 
   const paquetes = await sql`
     select id, nombre, activo, destacado, proveedor_disponible,
@@ -113,95 +123,57 @@ export default async function FichaJuego({ params, searchParams }) {
             <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
             <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
           </section>
-          <button className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
+          <section className={tarjeta}>
+            <h2 className={titulo}>Paquetes</h2>
+            {(() => {
+              const NOMBRES = { gaming_topup: "Recargas", gift_card: "Tarjetas de regalo", otro: "Otro" };
+              const ruta = "/admin/juegos/" + encodeURIComponent(id) + "/paquetes";
+              const secs = [...new Set(resumen.map((x) => x.seccion))];
+              const variasRegiones = new Set(resumen.map((x) => x.region)).size > 1;
+              const bsf = (n) => (n ? "Bs " + Number(n).toFixed(2) : "—");
+              return (
+                <div className="space-y-3">
+                  {secs.map((sec) => {
+                    const filas = resumen.filter((x) => x.seccion === sec);
+                    const tot = filas.reduce((a, x) => a + x.total, 0);
+                    const ven = filas.reduce((a, x) => a + x.venta, 0);
+                    const precios = filas.map((x) => x.desde).filter((n) => n > 0);
+                    const desde = precios.length ? Math.min(...precios) : 0;
+                    const q = "?s=" + encodeURIComponent(sec);
+                    return (
+                      <div key={sec} className="rounded-xl border border-neutral-200 p-3">
+                        {secs.length > 1 && (
+                          <Link href={ruta + q} className="mb-1 block text-sm font-semibold text-marino">{NOMBRES[sec] || sec}</Link>
+                        )}
+                        <p className="text-xs text-neutral-600">{tot} paquetes · {ven} a la venta · desde {bsf(desde)}</p>
+                        {variasRegiones && (
+                          <ul className="mt-2 divide-y divide-neutral-100">
+                            {filas.map((x) => (
+                              <li key={x.region}>
+                                <Link href={ruta + q + "&r=" + encodeURIComponent(x.region)} className="flex items-center justify-between gap-2 py-1.5 text-xs">
+                                  <span className="font-medium text-neutral-800">{x.region}</span>
+                                  <span className="text-neutral-500">{x.total} · {x.venta} a la venta · {bsf(x.desde)}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
+                  <Link href={ruta} className="block rounded-xl border border-neutral-300 py-2.5 text-center text-sm font-semibold text-marino">
+                    Ver todos los paquetes ({g.total}) →
+                  </Link>
+                </div>
+              );
+            })()}
+          </section>
+          <div className="sticky bottom-0 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
+            <button className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
+          </div>
         </form>
 
-        <section className={tarjeta}>
-          <h2 className={titulo}>Paquetes</h2>
-          {(() => {
-            const POR = 25;
-            const ruta = "/admin/juegos/" + encodeURIComponent(id);
-            const regionesLista = Object.keys(porRegion);
-            const r = Object.prototype.hasOwnProperty.call(porRegion, String(sp?.r || "")) ? String(sp.r) : "";
-            const qp = String(sp?.q || "").trim().toLowerCase();
-            const est = ["venta", "oculto"].includes(sp?.e) ? sp.e : "todos";
-            const pg = Math.max(1, Number.parseInt(sp?.pag, 10) || 1);
-            const base = r ? porRegion[r] : paquetes;
-            const filtrados = base.filter(
-              (x) =>
-                (!qp || String(x.nombre).toLowerCase().includes(qp)) &&
-                (est === "todos" || (est === "venta" ? x.activo : !x.activo))
-            );
-            const pagina = filtrados.slice((pg - 1) * POR, pg * POR);
-            const activos = filtrados.filter((x) => x.activo).length;
-            const precios = filtrados.map((x) => Number(x.precio)).filter((n) => n > 0);
-            const bsf = (n) => Number(n || 0).toFixed(2);
-            const irA = (n) => {
-              const u = new URLSearchParams();
-              if (r) u.set("r", r);
-              if (qp) u.set("q", qp);
-              if (est !== "todos") u.set("e", est);
-              if (n > 1) u.set("pag", String(n));
-              const t = u.toString();
-              return ruta + (t ? "?" + t : "") + "#paquetes";
-            };
-            const hayMas = filtrados.length > pg * POR;
-            const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-acento";
-            return (
-              <div id="paquetes">
-                <form method="get" action={ruta + "#paquetes"} className="mb-3 space-y-2">
-                  <input name="q" defaultValue={qp} placeholder="Buscar paquete (ej. 100 diamantes)" className={entrada} />
-                  <div className={"grid gap-2 " + (regionesLista.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
-                    <select name="r" defaultValue={r} className={entrada + (regionesLista.length > 1 ? "" : " hidden")}>
-                      <option value="">Todas las regiones ({paquetes.length})</option>
-                      {regionesLista.map((reg) => (
-                        <option key={reg} value={reg}>{reg} ({porRegion[reg].length})</option>
-                      ))}
-                    </select>
-                    <select name="e" defaultValue={est} className={entrada}>
-                      <option value="todos">Todos</option>
-                      <option value="venta">A la venta</option>
-                      <option value="oculto">Ocultos</option>
-                    </select>
-                  </div>
-                  <div className="flex gap-2">
-                    <button className="flex-1 rounded-xl bg-marino px-4 py-2 text-sm font-semibold text-white">Filtrar</button>
-                    {(r || qp || est !== "todos") && (
-                      <Link href={ruta + "#paquetes"} className="rounded-xl border border-neutral-300 px-4 py-2 text-sm text-neutral-600">Limpiar</Link>
-                    )}
-                  </div>
-                </form>
-                <p className="mb-2 text-xs text-neutral-500">
-                  {regionesLista.length > 1 ? (r || "Todas las regiones") + " · " : ""}{filtrados.length} paquetes · {activos} a la venta
-                  {precios.length > 0 ? " · Bs " + bsf(Math.min(...precios)) + " a " + bsf(Math.max(...precios)) : ""}
-                </p>
-                {pagina.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
-                {pagina.map((x) => (
-                  <div key={x.id} className="border-b border-neutral-100 py-2">
-                    <div className="flex items-center gap-2">
-                      <div className="min-w-0 flex-1">
-                        <Link href={"/admin/productos/" + x.id} className="block truncate text-xs font-medium text-marino hover:underline">
-                          {x.nombre}
-                        </Link>
-                        {!r && regionesLista.length > 1 && <span className="text-[10px] uppercase text-neutral-400">{x.region}</span>}
-                      </div>
-                      <EstrellaDestacado id={x.id} destacado={x.destacado} />
-                      <Interruptor id={x.id} activo={x.activo} />
-                    </div>
-                    <PrecioPaquete id={x.id} precio={x.precio} costo={x.costo || 0} sugerido={x.sugerido || 0} sinStock={!x.proveedor_disponible} />
-                  </div>
-                ))}
-                {(pg > 1 || hayMas) && (
-                  <div className="mt-3 flex items-center justify-between text-sm">
-                    {pg > 1 ? <Link href={irA(pg - 1)} className="text-marino hover:underline">← Anterior</Link> : <span />}
-                    <span className="text-xs text-neutral-500">Página {pg} de {Math.max(1, Math.ceil(filtrados.length / POR))}</span>
-                    {hayMas ? <Link href={irA(pg + 1)} className="text-marino hover:underline">Siguiente →</Link> : <span />}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
-        </section>
+        
       </main>
     </>
   );
