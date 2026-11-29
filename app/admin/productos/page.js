@@ -117,25 +117,7 @@ export default async function Productos({ searchParams }) {
     hayMasJuegos = fj.length > POR_PAGINA;
     juegosAdmin = fj.slice(0, POR_PAGINA);
 
-    const idsJuegos = JSON.stringify(juegosAdmin.map((g) => String(g.id)));
-    const paq = await sql`
-      select p.id, p.nombre, p.activo, p.proveedor_disponible,
-             p.central_one_family_id as familia,
-             coalesce(p.central_one_region, 'General') as region,
-             p.precio::float as precio,
-             p.costo_proveedor_bs_central_one::float as costo,
-             p.precio_sugerido::float as sugerido,
-             p.destacado
-      from productos p
-      where p.proveedor = 'central_one'
-        and p.central_one_family_id in (select jsonb_array_elements_text(${idsJuegos}::jsonb))
-        and (${estado} <> 'venta' or p.activo)
-        and (${estado} <> 'oculto' or not p.activo)
-      order by p.central_one_region nulls first, p.precio, p.id
-      limit 2000`;
-    for (const x of paq) {
-      (paquetesPorJuego[x.familia] ||= []).push(x);
-    }
+    
   }
 
   const publicables = modoJuegos ? [] : lista.filter((p) => !p.activo && p.precio > 0 && (!p.proveedor || p.proveedor_disponible));
@@ -360,37 +342,10 @@ export default async function Productos({ searchParams }) {
                     </button>
                   </ConfirmarForm>
                 )}
-                <details className="mt-2 rounded-xl border border-neutral-200">
-                  <summary className="cursor-pointer px-3 py-2 text-sm font-semibold text-marino">
-                    Ver paquetes ({(paquetesPorJuego[g.id] || []).length})
-                  </summary>
-                  <div className="space-y-1 px-3 pb-3">
-                    {Object.entries(
-                      (paquetesPorJuego[g.id] || []).reduce((acc, x) => {
-                        (acc[x.region] ||= []).push(x);
-                        return acc;
-                      }, {})
-                    ).map(([region, items]) => (
-                      <div key={region} className="pt-2">
-                        <p className="text-xs font-bold uppercase text-neutral-500">{region} · {items.length}</p>
-                        {items.map((x) => (
-                          <div key={x.id} className="border-b border-neutral-100 py-2">
-                            <div className="flex items-center gap-2">
-                              <Link href={`/admin/productos/${x.id}`} className="block min-w-0 flex-1 truncate text-xs font-medium text-marino hover:underline">
-                                {x.nombre}
-                              </Link>
-                              <div className="flex shrink-0 items-center gap-2">
-                                <EstrellaDestacado id={x.id} destacado={x.destacado} />
-                                <Interruptor id={x.id} activo={x.activo} />
-                              </div>
-                            </div>
-                            <PrecioPaquete id={x.id} precio={x.precio} costo={x.costo || 0} sugerido={x.sugerido || 0} sinStock={!x.proveedor_disponible} />
-                          </div>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </details>
+                <Link href={`/admin/juegos/${encodeURIComponent(g.id)}`} className="mt-2 flex items-center justify-between rounded-xl border border-neutral-200 px-3 py-2 text-sm font-semibold text-marino">
+                  <span>Paquetes ({g.total})</span>
+                  <span className="text-neutral-400">Abrir →</span>
+                </Link>
               </li>
             ))}
           </ul>

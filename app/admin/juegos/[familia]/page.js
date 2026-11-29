@@ -118,23 +118,89 @@ export default async function FichaJuego({ params, searchParams }) {
 
         <section className={tarjeta}>
           <h2 className={titulo}>Paquetes</h2>
-          {Object.entries(porRegion).map(([region, items]) => (
-            <div key={region}>
-              <p className="pt-1 text-xs font-bold uppercase text-neutral-500">{region} · {items.length}</p>
-              {items.map((x) => (
-                <div key={x.id} className="border-b border-neutral-100 py-2">
-                  <div className="flex items-center gap-2">
-                    <Link href={`/admin/productos/${x.id}`} className="block min-w-0 flex-1 truncate text-xs font-medium text-marino hover:underline">
-                      {x.nombre}
-                    </Link>
-                    <EstrellaDestacado id={x.id} destacado={x.destacado} />
-                    <Interruptor id={x.id} activo={x.activo} />
+          {(() => {
+            const POR = 25;
+            const ruta = "/admin/juegos/" + encodeURIComponent(id);
+            const regionesLista = Object.keys(porRegion);
+            const r = Object.prototype.hasOwnProperty.call(porRegion, String(sp?.r || "")) ? String(sp.r) : "";
+            const qp = String(sp?.q || "").trim().toLowerCase();
+            const est = ["venta", "oculto"].includes(sp?.e) ? sp.e : "todos";
+            const pg = Math.max(1, Number.parseInt(sp?.pag, 10) || 1);
+            const base = r ? porRegion[r] : paquetes;
+            const filtrados = base.filter(
+              (x) =>
+                (!qp || String(x.nombre).toLowerCase().includes(qp)) &&
+                (est === "todos" || (est === "venta" ? x.activo : !x.activo))
+            );
+            const pagina = filtrados.slice((pg - 1) * POR, pg * POR);
+            const activos = filtrados.filter((x) => x.activo).length;
+            const precios = filtrados.map((x) => Number(x.precio)).filter((n) => n > 0);
+            const bsf = (n) => Number(n || 0).toFixed(2);
+            const irA = (n) => {
+              const u = new URLSearchParams();
+              if (r) u.set("r", r);
+              if (qp) u.set("q", qp);
+              if (est !== "todos") u.set("e", est);
+              if (n > 1) u.set("pag", String(n));
+              const t = u.toString();
+              return ruta + (t ? "?" + t : "") + "#paquetes";
+            };
+            const hayMas = filtrados.length > pg * POR;
+            const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-acento";
+            return (
+              <div id="paquetes">
+                <form method="get" action={ruta + "#paquetes"} className="mb-3 space-y-2">
+                  <input name="q" defaultValue={qp} placeholder="Buscar paquete (ej. 100 diamantes)" className={entrada} />
+                  <div className="grid grid-cols-2 gap-2">
+                    <select name="r" defaultValue={r} className={entrada}>
+                      <option value="">Todas las regiones ({paquetes.length})</option>
+                      {regionesLista.map((reg) => (
+                        <option key={reg} value={reg}>{reg} ({porRegion[reg].length})</option>
+                      ))}
+                    </select>
+                    <select name="e" defaultValue={est} className={entrada}>
+                      <option value="todos">Todos</option>
+                      <option value="venta">A la venta</option>
+                      <option value="oculto">Ocultos</option>
+                    </select>
                   </div>
-                  <PrecioPaquete id={x.id} precio={x.precio} costo={x.costo || 0} sugerido={x.sugerido || 0} sinStock={!x.proveedor_disponible} />
-                </div>
-              ))}
-            </div>
-          ))}
+                  <div className="flex gap-2">
+                    <button className="flex-1 rounded-xl bg-marino px-4 py-2 text-sm font-semibold text-white">Filtrar</button>
+                    {(r || qp || est !== "todos") && (
+                      <Link href={ruta + "#paquetes"} className="rounded-xl border border-neutral-300 px-4 py-2 text-sm text-neutral-600">Limpiar</Link>
+                    )}
+                  </div>
+                </form>
+                <p className="mb-2 text-xs text-neutral-500">
+                  {r || "Todas las regiones"} · {filtrados.length} paquetes · {activos} a la venta
+                  {precios.length > 0 ? " · Bs " + bsf(Math.min(...precios)) + " a " + bsf(Math.max(...precios)) : ""}
+                </p>
+                {pagina.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
+                {pagina.map((x) => (
+                  <div key={x.id} className="border-b border-neutral-100 py-2">
+                    <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <Link href={"/admin/productos/" + x.id} className="block truncate text-xs font-medium text-marino hover:underline">
+                          {x.nombre}
+                        </Link>
+                        {!r && <span className="text-[10px] uppercase text-neutral-400">{x.region}</span>}
+                      </div>
+                      <EstrellaDestacado id={x.id} destacado={x.destacado} />
+                      <Interruptor id={x.id} activo={x.activo} />
+                    </div>
+                    <PrecioPaquete id={x.id} precio={x.precio} costo={x.costo || 0} sugerido={x.sugerido || 0} sinStock={!x.proveedor_disponible} />
+                  </div>
+                ))}
+                {(pg > 1 || hayMas) && (
+                  <div className="mt-3 flex items-center justify-between text-sm">
+                    {pg > 1 ? <Link href={irA(pg - 1)} className="text-marino hover:underline">← Anterior</Link> : <span />}
+                    <span className="text-xs text-neutral-500">Página {pg} de {Math.max(1, Math.ceil(filtrados.length / POR))}</span>
+                    {hayMas ? <Link href={irA(pg + 1)} className="text-marino hover:underline">Siguiente →</Link> : <span />}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </section>
       </main>
     </>
