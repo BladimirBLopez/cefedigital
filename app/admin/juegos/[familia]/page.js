@@ -52,6 +52,7 @@ export default async function FichaJuego({ params, searchParams }) {
     where proveedor = 'central_one' and central_one_family_id = ${id}
     order by central_one_region nulls first, precio, id
     limit 2000`;
+  const etiquetasFila = await sql`select llave, rotulo from etiquetas_pestana`;
 
 
   return (
@@ -82,7 +83,7 @@ export default async function FichaJuego({ params, searchParams }) {
         </form>
 
         <section className={tarjeta + " mb-4"}>
-          <PaquetesJuego paquetes={paquetes} juego={g.nombre} />
+          <PaquetesJuego paquetes={paquetes} juego={g.nombre} etiquetas={Object.fromEntries(etiquetasFila.map((e) => [e.llave, e.rotulo]))} />
         </section>
 
       </main>

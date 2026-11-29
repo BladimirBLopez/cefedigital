@@ -133,3 +133,40 @@ export async function cambiarNombrePaquete(formData) {
   revalidatePath("/admin/productos");
   return { ok: true, nombre_editado: valor || "" };
 }
+
+const PESTANAS = {
+  recargas: "Recargas",
+  membresias: "Membresías",
+  pases: "Pases",
+  tarjetas: "Tarjetas de regalo",
+  otros: "Otros",
+};
+
+export async function cambiarEtiquetaPestana(formData) {
+  await requireAdmin();
+  await asegurarEsquema();
+  const llave = String(formData.get("llave") || "");
+  const defecto = PESTANAS[llave];
+  if (!defecto) return { ok: false };
+  const nuevo = String(formData.get("rotulo") || "").trim().slice(0, 30);
+  const valor = nuevo && nuevo !== defecto ? nuevo : null;
+  const [antes] = await sql`select rotulo from etiquetas_pestana where llave = ${llave}`;
+  if (valor) {
+    await sql`
+      insert into etiquetas_pestana (llave, rotulo) values (${llave}, ${valor})
+      on conflict (llave) do update set rotulo = excluded.rotulo`;
+  } else {
+    await sql`delete from etiquetas_pestana where llave = ${llave}`;
+  }
+  try {
+    if ((antes?.rotulo || null) !== valor) {
+      await anotar(
+        "editar",
+        "ajuste",
+        0,
+        valor ? `Pestaña "${defecto}" ahora se llama "${valor}"` : `Pestaña "${defecto}" vuelve a su nombre original`
+      );
+    }
+  } catch {}
+  return { ok: true, rotulo: valor || defecto };
+}

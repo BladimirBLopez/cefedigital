@@ -6,23 +6,26 @@ import Interruptor from "@/components/Interruptor";
 import EstrellaDestacado from "@/components/EstrellaDestacado";
 import PrecioPaquete from "@/components/PrecioPaquete";
 import NombrePaquete from "@/components/NombrePaquete";
+import EtiquetaPestana from "@/components/EtiquetaPestana";
 
-const ORDEN = ["Recargas", "Membresías", "Pases", "Tarjetas de regalo", "Otros"];
+const ORDEN = ["recargas", "membresias", "pases", "tarjetas", "otros"];
+const DEFECTO = {
+  recargas: "Recargas",
+  membresias: "Membresías",
+  pases: "Pases",
+  tarjetas: "Tarjetas de regalo",
+  otros: "Otros",
+};
 const REGLAS = [
-  ["Membresías", /member|membres|subscri|suscrip|weekly|monthly|semanal|mensual/i],
-  ["Pases", /pass|pase/i],
+  ["membresias", /member|membres|subscri|suscrip|weekly|monthly|semanal|mensual/i],
+  ["pases", /pass|pase/i],
 ];
 
 function tabDe(x) {
-  if (x.seccion === "gift_card") return "Tarjetas de regalo";
+  if (x.seccion === "gift_card") return "tarjetas";
   for (const [t, re] of REGLAS) if (re.test(x.nombre)) return t;
-  return x.seccion === "gaming_topup" ? "Recargas" : "Otros";
+  return x.seccion === "gaming_topup" ? "recargas" : "otros";
 }
-
-const chip = (on) =>
-  "shrink-0 rounded-full border px-3 py-1.5 text-xs " +
-  (on ? "border-marino bg-marino text-white" : "border-neutral-300 bg-white text-neutral-600");
-const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-acento";
 
 const norm = (s) =>
   String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
@@ -40,11 +43,18 @@ function limpiar(nombre, juego) {
   return nombre;
 }
 
-export default function PaquetesJuego({ paquetes, juego }) {
+const chip = (on) =>
+  "shrink-0 rounded-full border px-3 py-1.5 text-xs " +
+  (on ? "border-marino bg-marino text-white" : "border-neutral-300 bg-white text-neutral-600");
+const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-acento";
+
+export default function PaquetesJuego({ paquetes, juego, etiquetas = {} }) {
   const router = useRouter();
   const [tab, setTab] = useState("");
   const [reg, setReg] = useState("");
   const [mas, setMas] = useState(24);
+
+  const rot = (k) => etiquetas[k] || DEFECTO[k];
 
   const items = useMemo(() => paquetes.map((x) => ({ ...x, tab: tabDe(x) })), [paquetes]);
   const tabs = useMemo(() => {
@@ -64,13 +74,17 @@ export default function PaquetesJuego({ paquetes, juego }) {
   return (
     <div>
       {tabs.length > 1 && (
-        <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div className="-mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-1">
           {tabs.map(([t, n]) => (
             <button key={t} type="button" onClick={() => { setTab(t); setMas(24); setReg(""); }} className={chip(t === actual)}>
-              {t} ({n})
+              {rot(t)} ({n})
             </button>
           ))}
         </div>
+      )}
+
+      {actual && (
+        <EtiquetaPestana llave={actual} rotulo={rot(actual)} defecto={DEFECTO[actual]} titulo={tabs.length === 1} cuenta={enTab.length} />
       )}
 
       {largo && regiones.length > 1 && (
