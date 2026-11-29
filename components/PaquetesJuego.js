@@ -67,11 +67,6 @@ export default function PaquetesJuego({ paquetes }) {
         </div>
       )}
 
-      {largo && (
-        <p className="mb-2 text-xs text-neutral-500">
-          {lista.length} paquetes · {lista.filter((x) => x.activo).length} a la venta
-        </p>
-      )}
       {vista.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
 
       <div className="space-y-2">
@@ -80,7 +75,7 @@ export default function PaquetesJuego({ paquetes }) {
             <div className="flex items-start justify-between gap-3">
               <div className={"min-w-0 " + (x.activo ? "" : "opacity-60")}>
                 <p className="break-words text-xs font-semibold text-neutral-800">{x.nombre}</p>
-                {regiones.length > 1 && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
+                {regiones.length > 1 && !regVal && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 {x.destacado && <EstrellaDestacado id={x.id} destacado={x.destacado} />}

@@ -5,7 +5,6 @@ import { requireAdmin } from "@/lib/auth";
 import { asegurarEsquema } from "@/lib/esquema";
 import AdminNav from "@/components/AdminNav";
 import SubirFoto from "@/components/SubirFoto";
-import SelectorCategoria from "@/components/SelectorCategoria";
 
 
 
@@ -54,12 +53,6 @@ export default async function FichaJuego({ params, searchParams }) {
     order by central_one_region nulls first, precio, id
     limit 2000`;
 
-  const cats = await sql`
-    select categoria from (
-      select nombre as categoria, orden from categorias
-      union all
-      select categoria, 9999 from productos where categoria is not null
-    ) t group by categoria order by min(orden), categoria`;
 
   return (
     <>
@@ -84,19 +77,14 @@ export default async function FichaJuego({ params, searchParams }) {
               </div>
             </div>
             <SubirFoto actual={logo} />
-            <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
-            <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
+            <button className="w-full rounded-xl bg-intenso py-2.5 text-sm font-semibold text-white hover:bg-marino">Guardar foto</button>
           </section>
         </form>
 
         <section className={tarjeta + " mb-4"}>
-          <h2 className={titulo}>Paquetes</h2>
           <PaquetesJuego paquetes={paquetes} />
         </section>
 
-        <div className="sticky bottom-0 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
-          <button form="ficha-juego" className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
-        </div>
       </main>
     </>
   );
