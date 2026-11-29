@@ -151,8 +151,8 @@ export default async function FichaJuego({ params, searchParams }) {
               <div id="paquetes">
                 <form method="get" action={ruta + "#paquetes"} className="mb-3 space-y-2">
                   <input name="q" defaultValue={qp} placeholder="Buscar paquete (ej. 100 diamantes)" className={entrada} />
-                  <div className="grid grid-cols-2 gap-2">
-                    <select name="r" defaultValue={r} className={entrada}>
+                  <div className={"grid gap-2 " + (regionesLista.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
+                    <select name="r" defaultValue={r} className={entrada + (regionesLista.length > 1 ? "" : " hidden")}>
                       <option value="">Todas las regiones ({paquetes.length})</option>
                       {regionesLista.map((reg) => (
                         <option key={reg} value={reg}>{reg} ({porRegion[reg].length})</option>
@@ -172,7 +172,7 @@ export default async function FichaJuego({ params, searchParams }) {
                   </div>
                 </form>
                 <p className="mb-2 text-xs text-neutral-500">
-                  {r || "Todas las regiones"} · {filtrados.length} paquetes · {activos} a la venta
+                  {regionesLista.length > 1 ? (r || "Todas las regiones") + " · " : ""}{filtrados.length} paquetes · {activos} a la venta
                   {precios.length > 0 ? " · Bs " + bsf(Math.min(...precios)) + " a " + bsf(Math.max(...precios)) : ""}
                 </p>
                 {pagina.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
@@ -183,7 +183,7 @@ export default async function FichaJuego({ params, searchParams }) {
                         <Link href={"/admin/productos/" + x.id} className="block truncate text-xs font-medium text-marino hover:underline">
                           {x.nombre}
                         </Link>
-                        {!r && <span className="text-[10px] uppercase text-neutral-400">{x.region}</span>}
+                        {!r && regionesLista.length > 1 && <span className="text-[10px] uppercase text-neutral-400">{x.region}</span>}
                       </div>
                       <EstrellaDestacado id={x.id} destacado={x.destacado} />
                       <Interruptor id={x.id} activo={x.activo} />
