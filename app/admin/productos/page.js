@@ -328,9 +328,7 @@ export default async function Productos({ searchParams }) {
                   </Link>
                   <div className="flex shrink-0 flex-col items-center gap-2">
                     <InterruptorJuego familia={String(g.id)} publicados={g.publicados} publicables={g.publicables} nombre={g.nombre} />
-                    <Link href={`/admin/juegos/${encodeURIComponent(g.id)}`} aria-label="Editar juego" className="rounded-full border border-neutral-300 p-1.5 text-neutral-500 hover:text-marino">
-                      <FiEdit2 className="h-4 w-4" />
-                    </Link>
+                    
                   </div>
                 </div>
                 {g.publicados > 0 && g.publicables > 0 && (
@@ -342,10 +340,7 @@ export default async function Productos({ searchParams }) {
                     </button>
                   </ConfirmarForm>
                 )}
-                <Link href={`/admin/juegos/${encodeURIComponent(g.id)}`} className="mt-2 flex items-center justify-between rounded-xl border border-neutral-200 px-3 py-2 text-sm font-semibold text-marino">
-                  <span>Paquetes ({g.total})</span>
-                  <span className="text-neutral-400">Abrir →</span>
-                </Link>
+                
               </li>
             ))}
           </ul>

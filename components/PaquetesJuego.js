@@ -26,8 +26,7 @@ const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3
 export default function PaquetesJuego({ paquetes }) {
   const router = useRouter();
   const [tab, setTab] = useState("");
-  const [q, setQ] = useState("");
-  const [reg, setReg] = useState("");
+    const [reg, setReg] = useState("");
   const [venta, setVenta] = useState(false);
   const [mas, setMas] = useState(24);
   const [sel, setSel] = useState(null);
@@ -44,11 +43,9 @@ export default function PaquetesJuego({ paquetes }) {
   const regiones = [...new Set(enTab.map((x) => x.region))];
   const regVal = regiones.includes(reg) ? reg : "";
   const largo = enTab.length > 12;
-  const qq = q.trim().toLowerCase();
-  const lista = enTab.filter(
+    const lista = enTab.filter(
     (x) =>
       (!regVal || x.region === regVal) &&
-      (!qq || String(x.nombre).toLowerCase().includes(qq)) &&
       (!venta || x.activo)
   );
   const vista = lista.slice(0, mas);
@@ -72,7 +69,6 @@ export default function PaquetesJuego({ paquetes }) {
 
       {largo && (
         <div className="mb-3 space-y-2">
-          <input value={q} onChange={(e) => { setQ(e.target.value); setMas(24); }} placeholder="Buscar paquete" className={entrada} />
           <div className="flex items-center gap-2">
             {regiones.length > 1 && (
               <select value={regVal} onChange={(e) => { setReg(e.target.value); setMas(24); }} className={entrada}>

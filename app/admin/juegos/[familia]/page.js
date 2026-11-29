@@ -77,45 +77,38 @@ export default async function FichaJuego({ params, searchParams }) {
     <>
       <AdminNav />
       <main className="mx-auto max-w-2xl px-4 py-6">
-        <Link href="/admin/productos?prov=central_one" className="text-xs text-marino hover:underline">← Productos · Central One</Link>
-
-        <div className="mb-4 mt-2 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3">
-          
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-base font-semibold">{g.nombre}</h1>
-            <span className="mt-1 inline-block rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">Central One</span>
-          </div>
-          <div className="shrink-0 text-center">
-            <InterruptorJuego familia={id} publicados={g.publicados} publicables={g.publicables} nombre={g.nombre} />
-            <p className="mt-1 text-[10px] text-neutral-500">{g.publicados > 0 ? "A la venta" : "Oculto"}</p>
-          </div>
-        </div>
-
-        
+        <Link href="/admin/productos?prov=central_one" className="mb-3 block text-xs text-marino hover:underline">← Productos · Central One</Link>
 
         {sp?.ok && <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Cambios guardados.</p>}
         {ERRORES[sp?.error] && <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{ERRORES[sp.error]}</p>}
+
+        <form id="ficha-juego" action={guardarFichaJuego} className="mb-4">
+          <input type="hidden" name="familia_id" value={id} />
+          <section className={tarjeta}>
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <h1 className="truncate text-base font-semibold">{g.nombre}</h1>
+                <span className="mt-1 inline-block rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">Central One</span>
+              </div>
+              <div className="shrink-0 text-center">
+                <InterruptorJuego familia={id} publicados={g.publicados} publicables={g.publicables} nombre={g.nombre} />
+                <p className="mt-1 text-[10px] text-neutral-500">Todo el juego</p>
+              </div>
+            </div>
+            <SubirFoto actual={logo} />
+            <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
+            <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
+          </section>
+        </form>
 
         <section className={tarjeta + " mb-4"}>
           <h2 className={titulo}>Paquetes</h2>
           <PaquetesJuego paquetes={paquetes} />
         </section>
 
-        <form action={guardarFichaJuego} className="mb-4 space-y-4">
-          <input type="hidden" name="familia_id" value={id} />
-          <section className={tarjeta}>
-            <h2 className={titulo}>Foto y categoría del juego</h2>
-            <SubirFoto actual={logo} />
-            <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
-            <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
-          </section>
-          
-          <div className="sticky bottom-0 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
-            <button className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
-          </div>
-        </form>
-
-        
+        <div className="sticky bottom-0 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
+          <button form="ficha-juego" className="w-full rounded-xl bg-intenso py-3 font-semibold text-white hover:bg-marino">Guardar cambios</button>
+        </div>
       </main>
     </>
   );
