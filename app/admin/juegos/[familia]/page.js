@@ -6,9 +6,9 @@ import { asegurarEsquema } from "@/lib/esquema";
 import AdminNav from "@/components/AdminNav";
 import SubirFoto from "@/components/SubirFoto";
 import SelectorCategoria from "@/components/SelectorCategoria";
-import Interruptor from "@/components/Interruptor";
-import EstrellaDestacado from "@/components/EstrellaDestacado";
-import PrecioPaquete from "@/components/PrecioPaquete";
+
+
+
 import InterruptorJuego from "@/components/InterruptorJuego";
 import PaquetesJuego from "@/components/PaquetesJuego";
 import { guardarFichaJuego } from "@/app/admin/acciones-juego-ficha";
@@ -42,16 +42,6 @@ export default async function FichaJuego({ params, searchParams }) {
 
   const logoFila = await sql`select imagen_url from juegos_imagen where familia_id = ${id}`;
   const logo = logoFila[0]?.imagen_url || "";
-  const resumen = await sql`
-    select coalesce(central_one_category, 'otro') as seccion,
-           coalesce(central_one_region, 'General') as region,
-           count(*)::int as total,
-           count(*) filter (where activo)::int as venta,
-           (min(precio) filter (where precio > 0))::float as desde
-    from productos
-    where proveedor = 'central_one' and central_one_family_id = ${id}
-    group by 1, 2
-    order by 1, 2`;
 
   const paquetes = await sql`
     select id, nombre, activo, destacado, proveedor_disponible, coalesce(central_one_category, 'otro') as seccion,
@@ -63,8 +53,6 @@ export default async function FichaJuego({ params, searchParams }) {
     where proveedor = 'central_one' and central_one_family_id = ${id}
     order by central_one_region nulls first, precio, id
     limit 2000`;
-  const porRegion = {};
-  for (const x of paquetes) (porRegion[x.region] ||= []).push(x);
 
   const cats = await sql`
     select categoria from (

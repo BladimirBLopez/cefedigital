@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { cambiarActivo } from "@/app/admin/actions";
 
-export default function Interruptor({ id, activo }) {
+export default function Interruptor({ id, activo, onCambio }) {
   const [on, setOn] = useState(activo);
   const [pendiente, empezar] = useTransition();
   const [error, setError] = useState("");
@@ -28,6 +28,7 @@ export default function Interruptor({ id, activo }) {
         }
 
         setOn(resultado.activo);
+        if (onCambio) onCambio();
 
         toast.success(
           resultado.activo

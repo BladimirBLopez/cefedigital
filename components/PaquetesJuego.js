@@ -26,10 +26,8 @@ const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3
 export default function PaquetesJuego({ paquetes }) {
   const router = useRouter();
   const [tab, setTab] = useState("");
-    const [reg, setReg] = useState("");
-  const [venta, setVenta] = useState(false);
+  const [reg, setReg] = useState("");
   const [mas, setMas] = useState(24);
-  const [sel, setSel] = useState(null);
 
   const items = useMemo(() => paquetes.map((x) => ({ ...x, tab: tabDe(x) })), [paquetes]);
   const tabs = useMemo(() => {
@@ -43,17 +41,8 @@ export default function PaquetesJuego({ paquetes }) {
   const regiones = [...new Set(enTab.map((x) => x.region))];
   const regVal = regiones.includes(reg) ? reg : "";
   const largo = enTab.length > 12;
-    const lista = enTab.filter(
-    (x) =>
-      (!regVal || x.region === regVal) &&
-      (!venta || x.activo)
-  );
+  const lista = enTab.filter((x) => !regVal || x.region === regVal);
   const vista = lista.slice(0, mas);
-
-  function cerrar() {
-    setSel(null);
-    router.refresh();
-  }
 
   return (
     <div>
@@ -67,19 +56,14 @@ export default function PaquetesJuego({ paquetes }) {
         </div>
       )}
 
-      {largo && (
-        <div className="mb-3 space-y-2">
-          <div className="flex items-center gap-2">
-            {regiones.length > 1 && (
-              <select value={regVal} onChange={(e) => { setReg(e.target.value); setMas(24); }} className={entrada}>
-                <option value="">Todas las regiones</option>
-                {regiones.map((r) => (
-                  <option key={r} value={r}>{r}</option>
-                ))}
-              </select>
-            )}
-            <button type="button" onClick={() => { setVenta(!venta); setMas(24); }} className={chip(venta)}>Solo a la venta</button>
-          </div>
+      {largo && regiones.length > 1 && (
+        <div className="mb-3">
+          <select value={regVal} onChange={(e) => { setReg(e.target.value); setMas(24); }} className={entrada}>
+            <option value="">Todas las regiones</option>
+            {regiones.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
         </div>
       )}
 
@@ -90,24 +74,21 @@ export default function PaquetesJuego({ paquetes }) {
       )}
       {vista.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="space-y-2">
         {vista.map((x) => (
-          <button
-            key={x.id}
-            type="button"
-            onClick={() => setSel(x)}
-            className={"rounded-2xl border border-neutral-200 p-3 text-left " + (x.activo ? "bg-white" : "bg-neutral-50 opacity-60")}
-          >
-            <p className="break-words text-xs font-semibold text-neutral-800">{x.nombre}</p>
-            {regiones.length > 1 && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
-            <div className="mt-2 flex items-center justify-between">
-              <span className="text-sm font-bold text-marino">Bs {Number(x.precio).toFixed(2)}</span>
-              <span className="flex items-center gap-1 text-[10px]">
-                {x.destacado && <span className="text-amber-500">★</span>}
-                {x.activo ? <span className="h-2 w-2 rounded-full bg-emerald-500" /> : <span className="text-neutral-500">Oculto</span>}
-              </span>
+          <div key={x.id} className={"rounded-xl border border-neutral-200 p-3 " + (x.activo ? "bg-white" : "bg-neutral-50")}>
+            <div className="flex items-start justify-between gap-3">
+              <div className={"min-w-0 " + (x.activo ? "" : "opacity-60")}>
+                <p className="break-words text-xs font-semibold text-neutral-800">{x.nombre}</p>
+                {regiones.length > 1 && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                {x.destacado && <EstrellaDestacado id={x.id} destacado={x.destacado} />}
+                <Interruptor id={x.id} activo={x.activo} onCambio={() => router.refresh()} />
+              </div>
             </div>
-          </button>
+            <PrecioPaquete id={x.id} precio={x.precio} costo={x.costo || 0} sugerido={x.sugerido || 0} sinStock={!x.proveedor_disponible} />
+          </div>
         ))}
       </div>
 
@@ -115,28 +96,6 @@ export default function PaquetesJuego({ paquetes }) {
         <button type="button" onClick={() => setMas(mas + 24)} className="mt-3 w-full rounded-xl border border-neutral-300 py-2.5 text-sm font-semibold text-marino">
           Ver más ({lista.length - mas})
         </button>
-      )}
-
-      {sel && (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={cerrar}>
-          <div className="w-full rounded-t-3xl bg-white p-4 pb-8" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-3 flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="break-words text-sm font-semibold">{sel.nombre}</p>
-                <p className="text-[11px] text-neutral-500">{sel.tab} · {sel.region}</p>
-              </div>
-              <button type="button" onClick={cerrar} className="shrink-0 rounded-full border border-neutral-300 px-3 py-1 text-xs text-neutral-600">Cerrar</button>
-            </div>
-            <PrecioPaquete key={sel.id} id={sel.id} precio={sel.precio} costo={sel.costo || 0} sugerido={sel.sugerido || 0} sinStock={!sel.proveedor_disponible} />
-            <div className="mt-3 flex items-center justify-between border-t border-neutral-100 pt-3">
-              <span className="text-xs text-neutral-600">A la venta y destacado</span>
-              <div className="flex items-center gap-3">
-                <EstrellaDestacado id={sel.id} destacado={sel.destacado} />
-                <Interruptor id={sel.id} activo={sel.activo} />
-              </div>
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );
