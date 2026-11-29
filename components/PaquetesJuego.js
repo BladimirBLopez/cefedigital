@@ -87,9 +87,11 @@ export default function PaquetesJuego({ paquetes }) {
         </div>
       )}
 
-      <p className="mb-2 text-xs text-neutral-500">
-        {lista.length} paquetes · {lista.filter((x) => x.activo).length} a la venta
-      </p>
+      {largo && (
+        <p className="mb-2 text-xs text-neutral-500">
+          {lista.length} paquetes · {lista.filter((x) => x.activo).length} a la venta
+        </p>
+      )}
       {vista.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">No hay paquetes con ese filtro.</p>}
 
       <div className="grid grid-cols-2 gap-2">

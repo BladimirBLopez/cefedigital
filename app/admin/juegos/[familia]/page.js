@@ -19,15 +19,6 @@ const tarjeta = "rounded-2xl bg-white border border-neutral-200 p-4 space-y-3";
 const titulo = "text-sm font-semibold text-marino";
 const ERRORES = { foto: "No se pudo subir la foto (máx. 4 MB)" };
 
-function Kpi({ t, v }) {
-  return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-3 text-center">
-      <p className="text-[11px] text-neutral-500">{t}</p>
-      <p className="mt-0.5 text-sm font-semibold text-marino">{v}</p>
-    </div>
-  );
-}
-
 export default async function FichaJuego({ params, searchParams }) {
   await requireAdmin();
   await asegurarEsquema();
@@ -89,14 +80,7 @@ export default async function FichaJuego({ params, searchParams }) {
         <Link href="/admin/productos?prov=central_one" className="text-xs text-marino hover:underline">← Productos · Central One</Link>
 
         <div className="mb-4 mt-2 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100 text-[10px] text-neutral-400">
-            {logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} alt="" className="h-full w-full object-contain" />
-            ) : (
-              "Sin foto"
-            )}
-          </div>
+          
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-semibold">{g.nombre}</h1>
             <span className="mt-1 inline-block rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">Central One</span>
@@ -107,11 +91,7 @@ export default async function FichaJuego({ params, searchParams }) {
           </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-3 gap-2">
-          <Kpi t="Paquetes" v={g.total} />
-          <Kpi t="Publicados" v={g.publicados} />
-          <Kpi t="Desde" v={g.desde ? "Bs " + g.desde.toFixed(2) : "—"} />
-        </div>
+        
 
         {sp?.ok && <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Cambios guardados.</p>}
         {ERRORES[sp?.error] && <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{ERRORES[sp.error]}</p>}
@@ -124,7 +104,7 @@ export default async function FichaJuego({ params, searchParams }) {
         <form action={guardarFichaJuego} className="mb-4 space-y-4">
           <input type="hidden" name="familia_id" value={id} />
           <section className={tarjeta}>
-            <h2 className={titulo}>Logo y categoría del juego</h2>
+            <h2 className={titulo}>Foto y categoría del juego</h2>
             <SubirFoto actual={logo} />
             <SelectorCategoria categorias={cats.map((c) => c.categoria)} actual={g.categoria || ""} />
             <p className="text-[11px] text-neutral-500">La categoría se aplica a los {g.total} paquetes del juego.</p>
