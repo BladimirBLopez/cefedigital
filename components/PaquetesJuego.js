@@ -23,7 +23,23 @@ const chip = (on) =>
   (on ? "border-marino bg-marino text-white" : "border-neutral-300 bg-white text-neutral-600");
 const entrada = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-acento";
 
-export default function PaquetesJuego({ paquetes }) {
+const norm = (s) =>
+  String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+
+function limpiar(nombre, juego) {
+  const i = nombre.indexOf(" · ");
+  if (i < 1) return nombre;
+  const pre = nombre.slice(0, i).trim();
+  const resto = nombre.slice(i + 3).trim();
+  if (!resto || /^\d/.test(pre)) return nombre;
+  const p = norm(pre.replace(/\(.*?\)/g, ""));
+  const j = norm(juego);
+  const w = norm(String(juego || "").split(/\s+/)[0]);
+  if ((j && p.startsWith(j)) || (w.length >= 4 && p.startsWith(w))) return resto;
+  return nombre;
+}
+
+export default function PaquetesJuego({ paquetes, juego }) {
   const router = useRouter();
   const [tab, setTab] = useState("");
   const [reg, setReg] = useState("");
@@ -74,7 +90,7 @@ export default function PaquetesJuego({ paquetes }) {
           <div key={x.id} className={"rounded-xl border border-neutral-200 p-3 " + (x.activo ? "bg-white" : "bg-neutral-50")}>
             <div className="flex items-start justify-between gap-3">
               <div className={"min-w-0 " + (x.activo ? "" : "opacity-60")}>
-                <p className="break-words text-xs font-semibold text-neutral-800">{x.nombre}</p>
+                <p className="break-words text-xs font-semibold text-neutral-800">{limpiar(x.nombre, juego)}</p>
                 {regiones.length > 1 && !regVal && <p className="text-[10px] uppercase text-neutral-400">{x.region}</p>}
               </div>
               <div className="flex shrink-0 items-center gap-2">

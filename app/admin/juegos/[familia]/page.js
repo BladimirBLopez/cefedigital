@@ -82,7 +82,7 @@ export default async function FichaJuego({ params, searchParams }) {
         </form>
 
         <section className={tarjeta + " mb-4"}>
-          <PaquetesJuego paquetes={paquetes} />
+          <PaquetesJuego paquetes={paquetes} juego={g.nombre} />
         </section>
 
       </main>
