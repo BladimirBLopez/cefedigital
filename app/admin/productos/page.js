@@ -5,7 +5,6 @@ import AdminNav from "@/components/AdminNav";
 import { asegurarEsquema } from "@/lib/esquema";
 import { estadoVence } from "@/lib/vence";
 import { publicarLista } from "../actions";
-import { publicarJuego } from "../acciones-juegos";
 import Interruptor from "@/components/Interruptor";
 import PrecioPaquete from "@/components/PrecioPaquete";
 import ConfirmarForm from "@/components/ConfirmarForm";
@@ -327,19 +326,10 @@ export default async function Productos({ searchParams }) {
                     </div>
                   </Link>
                   <div className="flex shrink-0 flex-col items-center gap-2">
-                    <InterruptorJuego familia={String(g.id)} publicados={g.publicados} publicables={g.publicables} nombre={g.nombre} />
+                    <InterruptorJuego familia={String(g.id)} publicados={g.publicados} publicables={g.publicables} total={g.total} nombre={g.nombre} />
                     
                   </div>
                 </div>
-                {g.publicados > 0 && g.publicables > 0 && (
-                  <ConfirmarForm action={publicarJuego} mensaje={`¿Publicar los ${g.publicables} paquetes restantes de ${g.nombre}? Revisa que los precios estén bien.`} className="mt-2">
-                    <input type="hidden" name="familia_id" value={g.id} />
-                    <input type="hidden" name="volver" value={hrefPag(pagina)} />
-                    <button className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold text-marino">
-                      Publicar los {g.publicables} restantes
-                    </button>
-                  </ConfirmarForm>
-                )}
                 
               </li>
             ))}

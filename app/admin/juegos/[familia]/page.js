@@ -79,8 +79,8 @@ export default async function FichaJuego({ params, searchParams }) {
                 <span className="mt-1 inline-block rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">Central One</span>
               </div>
               <div className="shrink-0 text-center">
-                <InterruptorJuego familia={id} publicados={g.publicados} publicables={g.publicables} nombre={g.nombre} />
-                <p className="mt-1 text-[10px] text-neutral-500">Todo el juego</p>
+                <InterruptorJuego familia={id} publicados={g.publicados} publicables={g.publicables} total={g.total} nombre={g.nombre} />
+                
               </div>
             </div>
             <SubirFoto actual={logo} />

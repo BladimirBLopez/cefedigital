@@ -79,20 +79,29 @@ export async function alternarJuego(formData) {
           and activo
         returning id`;
 
-  if (r.length) {
-    await anotar(
-      publicar ? "activar" : "ocultar",
-      "producto",
-      r[0].id,
-      (publicar ? "Puso a la venta " : "Ocultó ") + r.length + " paquete(s) de un juego completo"
-    );
-  }
   const [c] = await sql`
-    select count(*) filter (where activo)::int as n from productos
+    select max(central_one_family_name) as nombre,
+           count(*) filter (where activo)::int as publicados,
+           count(*) filter (where not activo and precio > 0 and proveedor_disponible)::int as publicables,
+           count(*) filter (where not activo and not (coalesce(precio, 0) > 0 and coalesce(proveedor_disponible, false)))::int as saltados
+    from productos
     where proveedor = 'central_one' and central_one_family_id = ${id}`;
+  const saltados = publicar ? c?.saltados || 0 : 0;
+
+  if (r.length) {
+    try {
+      await anotar(
+        publicar ? "activar" : "ocultar",
+        "producto",
+        r[0].id,
+        (publicar ? "Puso a la venta " : "Ocultó ") + r.length + " paquete(s) · " + (c?.nombre || id) +
+          (saltados ? " · saltó " + saltados + " sin stock o precio" : "")
+      );
+    } catch {}
+  }
 
   revalidatePath("/");
   revalidatePath("/admin/productos");
   revalidatePath("/admin/juegos/" + encodeURIComponent(id));
-  return { ok: true, activo: (c?.n || 0) > 0, cambiados: r.length };
+  return { ok: true, cambiados: r.length, saltados, publicados: c?.publicados || 0, publicables: c?.publicables || 0 };
 }
