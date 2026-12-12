@@ -8,6 +8,10 @@
     {
       "path": "/api/cron/central-one",
       "schedule": "10 10 * * *"
+    },
+    {
+      "path": "/api/cron/procesar-pendientes",
+      "schedule": "*/15 * * * *"
     }
   ]
 }
