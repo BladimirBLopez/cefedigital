@@ -1,7 +1,5 @@
-import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { asegurarEsquema } from "@/lib/esquema";
-import AdminNav from "@/components/AdminNav";
 import { EncabezadoProveedor, Aviso, EstadoVariables } from "@/components/PanelProveedor";
 import {
   obtenerPerfilStreamZone,
@@ -20,7 +18,6 @@ function numero(v, decimales = 2) {
 }
 
 export default async function StreamZonePage({ searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
 
   const sp = await searchParams;
@@ -95,9 +92,7 @@ export default async function StreamZonePage({ searchParams }) {
   }
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
+    <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
         <EncabezadoProveedor nombre="StreamZone" descripcion="Catálogo mayorista y sincronización con Cefe Digital." accion={sincronizarStreamZone} etiquetaAccion="Sincronizar e importar" />
 
         {sp?.ok === "1" && (
@@ -256,6 +251,5 @@ export default async function StreamZonePage({ searchParams }) {
           La sincronización actualiza costos y disponibilidad. Los precios que hayas editado manualmente se conservan.
         </p>
       </main>
-    </>
   );
 }

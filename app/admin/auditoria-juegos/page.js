@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import { asegurarEsquema } from "@/lib/esquema";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +42,6 @@ function Tabla({ titulo, filas, debeSerCero = true, max = 60 }) {
 }
 
 export default async function AuditoriaJuegos() {
-  await requireAdmin();
   await asegurarEsquema();
 
   const resumen = await sql`

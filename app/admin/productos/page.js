@@ -1,7 +1,5 @@
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
-import AdminNav from "@/components/AdminNav";
 import { asegurarEsquema } from "@/lib/esquema";
 import { estadoVence } from "@/lib/vence";
 import { publicarLista } from "../actions";
@@ -28,7 +26,6 @@ const PROPIO = { texto: "Propio", clase: "bg-emerald-100 text-emerald-700" };
 const bs = (n) => Number(n || 0).toFixed(2);
 
 export default async function Productos({ searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
   const sp = await searchParams;
   const q = String(sp?.q || "").trim().toLowerCase();
@@ -184,9 +181,7 @@ export default async function Productos({ searchParams }) {
     (on ? "bg-marino text-white border-marino" : "bg-white border-neutral-300 text-neutral-600");
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-3xl px-4 py-6">
+    <main className="mx-auto max-w-3xl px-4 py-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold">Productos</h1>
@@ -402,6 +397,5 @@ export default async function Productos({ searchParams }) {
           </nav>
         )}
       </main>
-    </>
   );
 }

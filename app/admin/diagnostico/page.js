@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import { asegurarEsquema } from "@/lib/esquema";
-import AdminNav from "@/components/AdminNav";
 
 export const dynamic = "force-dynamic";
 
 export default async function Diagnostico() {
-  await requireAdmin();
   await asegurarEsquema();
 
   const [t] = await sql`
@@ -102,9 +99,7 @@ export default async function Diagnostico() {
   const problemas = comprobaciones.reduce((a, c) => a + (c.filas[0]?.total ? 1 : 0), 0);
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <Link href="/admin/productos" className="text-xs text-marino hover:underline">← Productos</Link>
         <h1 className="mb-1 mt-2 text-xl font-semibold">Diagnóstico de productos</h1>
         <p className="mb-4 text-xs text-neutral-500">
@@ -168,6 +163,5 @@ export default async function Diagnostico() {
           })}
         </div>
       </main>
-    </>
   );
 }

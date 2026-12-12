@@ -1,8 +1,6 @@
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import { asegurarEsquema } from "@/lib/esquema";
 import { obtenerBalanceCentralOne } from "@/lib/central-one";
-import AdminNav from "@/components/AdminNav";
 import {
   EncabezadoProveedor,
   Aviso,
@@ -22,7 +20,6 @@ const fecha = d => d
   : "Sin registro";
 
 export default async function CentralOne({ searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
 
   const sp = await searchParams;
@@ -72,10 +69,7 @@ export default async function CentralOne({ searchParams }) {
   ];
 
   return (
-    <>
-      <AdminNav />
-
-      <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
+    <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
         <EncabezadoProveedor
           nombre="Central One"
           descripcion="Catálogo de Games, recargas y tarjetas digitales."
@@ -183,6 +177,5 @@ export default async function CentralOne({ searchParams }) {
           Los productos nuevos se crean ocultos para publicación manual. Los precios que hayas editado manualmente se conservan.
         </p>
       </main>
-    </>
   );
 }

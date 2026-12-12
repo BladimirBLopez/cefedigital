@@ -3,8 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { asegurarEsquema } from "@/lib/esquema";
-import { requireAdmin } from "@/lib/auth";
-import AdminNav from "@/components/AdminNav";
 import { textoModalidad, modalidadVieja } from "@/lib/modalidades";
 import { textoDuracion } from "@/lib/duracion";
 import { CALIDADES, textoCaracteristicas } from "@/lib/caracteristicas-plan";
@@ -34,7 +32,6 @@ const AVISOS = {
 const mini = "w-24 rounded-lg bg-neutral-100 border border-neutral-300 px-2 py-1.5 text-sm outline-none focus:border-intenso";
 
 export default async function Planes({ params, searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
 
   const { id: idTxt } = await params;
@@ -53,9 +50,7 @@ export default async function Planes({ params, searchParams }) {
     order by orden, id`;
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6 space-y-4">
+    <main className="mx-auto max-w-2xl px-4 py-6 space-y-4">
         <Link href={`/admin/productos/${id}`} className="text-sm font-medium text-marino">
           ← Volver a {prod.nombre}
         </Link>
@@ -175,6 +170,5 @@ export default async function Planes({ params, searchParams }) {
           })}
         </ul>
       </main>
-    </>
   );
 }

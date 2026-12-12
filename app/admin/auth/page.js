@@ -1,5 +1,3 @@
-import { requireAdmin } from "@/lib/auth";
-import AdminNav from "@/components/AdminNav";
 import { auth } from "@/lib/cliente-auth";
 import { getMigrations } from "better-auth/db/migration";
 import { migrarAuth } from "./acciones";
@@ -10,7 +8,6 @@ const VARS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "BETTER_AUTH_SECRET", 
 const caja = "rounded-2xl bg-white border border-neutral-200 p-4";
 
 export default async function PaginaAuth({ searchParams }) {
-  await requireAdmin();
   const sp = await searchParams;
 
   let crear = [];
@@ -37,9 +34,7 @@ export default async function PaginaAuth({ searchParams }) {
   }
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">
+    <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">
         <h1 className="text-xl font-semibold">Acceso con Google</h1>
 
         {fallo && <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{fallo}</p>}
@@ -77,6 +72,5 @@ export default async function PaginaAuth({ searchParams }) {
           ))}
         </section>
       </main>
-    </>
   );
 }

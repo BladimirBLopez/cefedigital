@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
+
 import { asegurarEsquema } from "@/lib/esquema";
-import AdminNav from "@/components/AdminNav";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +37,7 @@ function Dato({ titulo, valor }) {
 }
 
 export default async function Resumen() {
-  await requireAdmin();
+  
   await asegurarEsquema();
   const [r] = await sql`
     with v as (
@@ -65,8 +64,7 @@ export default async function Resumen() {
     order by p.id desc limit 5`;
 
   return (
-    <>
-      <AdminNav />
+    
       <main className="mx-auto max-w-2xl px-4 py-6 space-y-5">
         <h1 className="text-xl font-semibold">Resumen</h1>
 
@@ -111,6 +109,6 @@ export default async function Resumen() {
           </ul>
         </section>
       </main>
-    </>
+    
   );
 }

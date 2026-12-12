@@ -1,7 +1,5 @@
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import { limpiarWhatsapp } from "@/lib/ajustes";
-import AdminNav from "@/components/AdminNav";
 import { marcarAvisado } from "../acciones-vence";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +17,6 @@ const ERRORES = {
 };
 
 export default async function Vencimientos({ searchParams }) {
-  await requireAdmin();
   const sp = await searchParams;
   const filas = await sql`
     select pi.id, pi.avisado_en, pr.nombre as producto, c.nombre as cliente, c.whatsapp, p.codigo,
@@ -43,9 +40,7 @@ export default async function Vencimientos({ searchParams }) {
   ].filter(([, lista]) => lista.length > 0);
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <h1 className="text-xl font-semibold">Servicios por vencer</h1>
         {sp?.error && (
           <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -94,6 +89,5 @@ export default async function Vencimientos({ searchParams }) {
           ))}
         </div>
       </main>
-    </>
   );
 }

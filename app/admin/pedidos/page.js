@@ -1,7 +1,5 @@
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import { limpiarWhatsapp } from "@/lib/ajustes";
-import AdminNav from "@/components/AdminNav";
 import { asegurarEsquema } from "@/lib/esquema";
 import BotonConfirmar from "@/components/BotonConfirmar";
 import { confirmarPago, marcarEntregado, cancelarPedido, procesarPedidoStreamZone, procesarPedidoCentralOne } from "../acciones-pedidos";
@@ -41,7 +39,6 @@ const chip = (activo) =>
 const boton = "text-xs rounded-full bg-intenso hover:bg-marino text-white font-semibold px-3 py-1.5";
 
 export default async function Pedidos({ searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
   const sp = await searchParams;
   const q = sp?.q ? String(sp.q).trim().slice(0, 40) : null;
@@ -165,9 +162,7 @@ export default async function Pedidos({ searchParams }) {
   };
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <h1 className="text-xl font-semibold mb-4">Pedidos</h1>
 
         <div className="flex flex-wrap gap-2 mb-4">
@@ -308,6 +303,5 @@ export default async function Pedidos({ searchParams }) {
           })}
         </ul>
       </main>
-    </>
   );
 }

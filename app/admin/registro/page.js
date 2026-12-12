@@ -1,7 +1,5 @@
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
-import AdminNav from "@/components/AdminNav";
 import { asegurarRegistro } from "@/lib/registro";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +23,6 @@ const ESTILO = {
 };
 
 export default async function Registro({ searchParams }) {
-  await requireAdmin();
   const sp = await searchParams;
   const f = sp?.f === "producto" ? "producto" : "todo";
   await asegurarRegistro();
@@ -37,9 +34,7 @@ export default async function Registro({ searchParams }) {
   const chips = [["todo", "Todo"], ["producto", "Productos"]];
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-3xl px-4 py-6">
+    <main className="mx-auto max-w-3xl px-4 py-6">
         <h1 className="text-xl font-semibold">Registro</h1>
         <p className="text-xs text-neutral-500 mb-4">Últimos 100 cambios, hora de Bolivia.</p>
 
@@ -74,6 +69,5 @@ export default async function Registro({ searchParams }) {
           })}
         </ul>
       </main>
-    </>
   );
 }

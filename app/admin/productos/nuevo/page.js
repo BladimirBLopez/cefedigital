@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
-import AdminNav from "@/components/AdminNav";
 import SubirFoto from "@/components/SubirFoto";
 import CamposProducto from "@/components/CamposProducto";
 import SelectorCategoria from "@/components/SelectorCategoria";
@@ -29,7 +27,6 @@ const ERRORES = {
 };
 
 export default async function NuevoProducto({ searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
   const sp = await searchParams;
   const cats = await sql`
@@ -39,9 +36,7 @@ export default async function NuevoProducto({ searchParams }) {
       select categoria, 9999 from productos where categoria is not null
     ) t group by categoria order by min(orden), categoria`;
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <Link href="/admin/productos" className="text-xs text-marino hover:underline">← Productos</Link>
         <h1 className="text-xl font-semibold mt-2 mb-4">Nuevo producto</h1>
 
@@ -87,6 +82,5 @@ export default async function NuevoProducto({ searchParams }) {
           </div>
         </form>
       </main>
-    </>
   );
 }

@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
-import AdminNav from "@/components/AdminNav";
 import SubirFoto from "@/components/SubirFoto";
 import CamposProducto from "@/components/CamposProducto";
 import SelectorCategoria from "@/components/SelectorCategoria";
@@ -57,7 +55,6 @@ function Dato({ k, v }) {
 }
 
 export default async function EditarProducto({ params, searchParams }) {
-  await requireAdmin();
   await asegurarEsquema();
   const { id: idTxt } = await params;
   const sp = await searchParams;
@@ -109,9 +106,7 @@ export default async function EditarProducto({ params, searchParams }) {
   const stockTxt = p.proveedor_disponible ? String(p.stock_proveedor ?? "Disponible") : "Sin stock";
 
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <Link href={volver} className="text-xs text-marino hover:underline">← Productos · {etiqueta.texto}</Link>
 
         <div className="mt-2 mb-4 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3">
@@ -273,6 +268,5 @@ export default async function EditarProducto({ params, searchParams }) {
           <BorrarSiLibre id={p.id} nombre={p.nombre} />
         </div>
       </main>
-    </>
   );
 }

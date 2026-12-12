@@ -1,6 +1,4 @@
-import { requireAdmin } from "@/lib/auth";
 import { obtenerAjustes } from "@/lib/ajustes";
-import AdminNav from "@/components/AdminNav";
 import { guardarAjustes } from "../acciones-pedidos";
 
 export const dynamic = "force-dynamic";
@@ -8,12 +6,9 @@ export const dynamic = "force-dynamic";
 const campo = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-4 py-3 outline-none focus:border-acento";
 
 export default async function Ajustes() {
-  await requireAdmin();
   const a = await obtenerAjustes();
   return (
-    <>
-      <AdminNav />
-      <main className="mx-auto max-w-2xl px-4 py-6">
+    <main className="mx-auto max-w-2xl px-4 py-6">
         <h1 className="text-xl font-semibold mb-4">Ajustes de la tienda</h1>
         <form action={guardarAjustes} className="rounded-2xl bg-white border border-neutral-200 p-4 space-y-3">
           <label className="block text-xs text-neutral-500">Nombre de la tienda</label>
@@ -33,6 +28,5 @@ export default async function Ajustes() {
           <button className="w-full rounded-xl bg-intenso hover:bg-marino text-white font-semibold py-3">Guardar ajustes</button>
         </form>
       </main>
-    </>
   );
 }

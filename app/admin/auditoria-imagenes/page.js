@@ -1,4 +1,3 @@
-import { requireAdmin } from "@/lib/auth";
 import { obtenerCatalogoCentralOne } from "@/lib/central-one";
 import { obtenerCatalogoStreamZone } from "@/lib/streamzone";
 
@@ -72,7 +71,6 @@ function Caja({ titulo, r, error, extra }) {
 }
 
 export default async function AuditoriaImagenes() {
-  await requireAdmin();
 
   let co = null, coError = "", coClaves = "";
   try {
