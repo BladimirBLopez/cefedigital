@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { limpiarWhatsapp } from "@/lib/ajustes";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiSearch } from "react-icons/fi";
+import { FiSearch, FiHome, FiGrid, FiZap } from "react-icons/fi";
 import BotonCarrito from "@/components/BotonCarrito";
 import AccesoGoogle from "@/components/AccesoGoogle";
 
@@ -71,6 +71,23 @@ export default function TiendaHeader({ nombre, whatsapp }) {
           </div>
         </div>
       </div>
+
+      <nav className="cefe-main-nav" aria-label="Navegación principal">
+        <Link href="/" className="cefe-main-nav-link">
+          <FiHome aria-hidden="true" />
+          <span>Inicio</span>
+        </Link>
+
+        <Link href="/?todos=1" className="cefe-main-nav-link">
+          <FiGrid aria-hidden="true" />
+          <span>Catálogo</span>
+        </Link>
+
+        <Link href="/?juegos=1" className="cefe-main-nav-link">
+          <FiZap aria-hidden="true" />
+          <span>Juegos</span>
+        </Link>
+      </nav>
     </header>
   );
 }

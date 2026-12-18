@@ -3230,3 +3230,89 @@ body:has(.cefe-public-page) .cefe-christmas-snow {
 }
 
 /* ===== FIN CEFE PUBLIC PAGES - GAMER PREMIUM ===== */
+
+
+/* ===== CEFE MAIN NAV V1 ===== */
+
+.cefe-main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 11px;
+}
+
+.cefe-main-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 17px;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  color: #334155;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease,
+    color .2s ease, transform .2s ease;
+}
+
+.cefe-main-nav-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cefe-main-nav-link:hover {
+  transform: translateY(-1px);
+  color: #fff;
+  background: linear-gradient(110deg,#245bff,#7040dc);
+  border-color: transparent;
+}
+
+body:has(.cefe-main) .cefe-main-nav,
+body:has(.cefe-public-page) .cefe-main-nav {
+  border-top: 1px solid rgba(107,139,255,.16);
+  padding-top: 9px;
+}
+
+body:has(.cefe-main) .cefe-main-nav-link,
+body:has(.cefe-public-page) .cefe-main-nav-link {
+  color: #dbeafe;
+  background: rgba(20,33,57,.72);
+  border-color: #30415e;
+}
+
+body:has(.cefe-main) .cefe-main-nav-link:hover,
+body:has(.cefe-public-page) .cefe-main-nav-link:hover {
+  color: #fff;
+  background: linear-gradient(110deg,#245bff,#7040dc);
+  border-color: transparent;
+}
+
+@media (max-width: 480px) {
+  .cefe-main-nav {
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 9px;
+  }
+
+  .cefe-main-nav-link {
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+    padding: 8px 6px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .cefe-main-nav-link svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ===== FIN CEFE MAIN NAV V1 ===== */
