@@ -1,42 +1,87 @@
 import Link from "next/link";
 import { limpiarWhatsapp } from "@/lib/ajustes";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiShield, FiClock, FiCreditCard } from "react-icons/fi";
+import {
+  FiShield,
+  FiClock,
+  FiCreditCard,
+  FiArrowRight,
+  FiShoppingBag
+} from "react-icons/fi";
 
 export default function TiendaFooter({ nombre, whatsapp }) {
   const n = limpiarWhatsapp(whatsapp);
+
   return (
-    <footer className="cefe-footer mt-12 bg-marino text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 text-sm sm:grid-cols-3">
-        <div>
-          <p className="text-lg font-bold">{nombre}</p>
-          <p className="mt-1 text-white/70">Licencias, streaming y recargas con entrega rápida.</p>
-          <div className="mt-3 h-1 w-12 rounded bg-cian" />
+    <footer className="cefe-footer cefe-footer-v3">
+      <div className="cefe-footer-top-v3">
+
+        <div className="cefe-footer-brand-v3">
+          <Link href="/" aria-label="Volver al inicio"
+            className="cefe-footer-logo-v3">
+            <img src="/logo.png" alt={nombre} />
+          </Link>
+
+          <p className="cefe-footer-brand-title-v3">
+            Tu mundo digital comienza aquí.
+          </p>
+
+          <p className="cefe-footer-description-v3">
+            Encuentra productos digitales, entretenimiento,
+            licencias y recargas en un solo lugar.
+          </p>
+
           {n && (
-            <a href={`https://wa.me/${n}`} className="mt-4 inline-flex items-center gap-2 rounded-full bg-esmeralda px-4 py-2 font-semibold text-marino">
-              <FaWhatsapp className="h-4 w-4" />Soporte por WhatsApp
+            <a href={`https://wa.me/${n}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cefe-footer-whatsapp-v3">
+              <FaWhatsapp className="h-5 w-5" />
+              Hablar con soporte
+              <FiArrowRight className="h-4 w-4" />
             </a>
           )}
         </div>
-        <div>
-          <p className="font-semibold">Tienda</p>
-          <ul className="mt-3 space-y-2 text-white/80">
-            <li><Link href="/" className="hover:text-turquesa">Inicio</Link></li>
-            <li><Link href="/?todos=1" className="hover:text-turquesa">Catálogo completo</Link></li>
-            <li><Link href="/garantia" className="hover:text-turquesa">Garantía y términos</Link></li>
-            <li><Link href="/carrito" className="hover:text-turquesa">Mi carrito</Link></li>
+
+        <div className="cefe-footer-column-v3">
+          <h3>Explora la tienda</h3>
+          <ul>
+            <li><Link href="/">Inicio</Link></li>
+            <li><Link href="/?todos=1">Catálogo completo</Link></li>
+            <li><Link href="/?juegos=1">Recargas de juegos</Link></li>
+            <li><Link href="/carrito">Mi carrito</Link></li>
           </ul>
         </div>
-        <div>
-          <p className="font-semibold">Compra con confianza</p>
-          <ul className="mt-3 space-y-3 text-white/80">
-            <li className="flex items-center gap-2"><FiCreditCard className="h-4 w-4 shrink-0 text-turquesa" />Pago por QR</li>
-            <li className="flex items-center gap-2"><FiClock className="h-4 w-4 shrink-0 text-turquesa" />Atención 24/7 por WhatsApp</li>
-            <li className="flex items-center gap-2"><FiShield className="h-4 w-4 shrink-0 text-turquesa" />Garantía de 7 días</li>
+
+        <div className="cefe-footer-column-v3">
+          <h3>Compra con confianza</h3>
+          <ul className="cefe-footer-benefits-v3">
+            <li><FiCreditCard /><span>Pago por QR</span></li>
+            <li><FiShield /><span>Garantía de 7 días</span></li>
+            <li><FiClock /><span>Atención personalizada</span></li>
+            <li><FiShoppingBag /><span>Productos digitales</span></li>
           </ul>
         </div>
+
+        <div className="cefe-footer-column-v3">
+          <h3>Información</h3>
+          <ul>
+            <li><Link href="/garantia">Garantía y términos</Link></li>
+            <li><Link href="/carrito">Gestionar mi carrito</Link></li>
+            <li><Link href="/?todos=1">Ver productos</Link></li>
+          </ul>
+        </div>
+
       </div>
-      <div className="border-t border-white/10 py-3 text-center text-xs text-white/60">© {new Date().getFullYear()} {nombre}. Productos digitales.</div>
+
+      <div className="cefe-footer-bottom-v3">
+        <p>
+          © {new Date().getFullYear()} {nombre}. Todos los derechos reservados.
+        </p>
+        <p>
+          Gaming · Streaming · Licencias · Entretenimiento digital
+        </p>
+      </div>
     </footer>
   );
 }

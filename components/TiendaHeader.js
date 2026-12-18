@@ -7,15 +7,21 @@ import AccesoGoogle from "@/components/AccesoGoogle";
 
 function Buscador({ className = "" }) {
   return (
-    <form method="GET" action="/" role="search" className={"relative " + className}>
-      <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+    <form
+      method="GET"
+      action="/"
+      role="search"
+      className={"cefe-search-form relative " + className}
+    >
+      <FiSearch className="cefe-search-icon pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" />
+
       <input
         name="q"
         type="search"
         maxLength={40}
         aria-label="Buscar productos"
-        placeholder="Buscar productos..."
-        className="cefe-search w-full rounded-full border border-neutral-200 bg-neutral-50 py-2.5 pl-9 pr-3 text-sm text-marino outline-none focus:border-intenso focus:bg-white"
+        placeholder="¿Qué estás buscando?"
+        className="cefe-search cefe-search-input w-full rounded-2xl border py-3.5 pl-12 pr-4 text-sm outline-none transition"
       />
     </form>
   );
@@ -25,36 +31,45 @@ export default function TiendaHeader({ nombre, whatsapp }) {
   const n = limpiarWhatsapp(whatsapp);
 
   return (
-    <header className="cefe-header sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-        <Link
-          href="/"
-          className="order-1 flex shrink-0 items-center font-semibold text-marino"
-        >
-          <img
-            src="/logo.png"
-            alt={nombre}
-            className="h-[54px] w-auto"
-          />
-        </Link>
+    <header className="cefe-header sticky top-0 z-50">
+      <div className="cefe-header-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="cefe-header-main flex flex-wrap items-center gap-x-5 gap-y-3 py-3 sm:py-4">
 
-        <div className="order-2 flex items-center gap-2 sm:order-3">
-          {n && (
-            <a
-              href={`https://wa.me/${n}`}
-              className="cefe-whatsapp flex items-center gap-1.5 rounded-full bg-esmeralda px-3 py-2 text-xs font-semibold text-marino hover:brightness-95"
-            >
-              <FaWhatsapp className="h-4 w-4" />
-              <span className="hidden sm:inline">Soporte por WhatsApp</span>
-              <span className="sm:hidden">Soporte</span>
-            </a>
-          )}
+          <Link
+            href="/"
+            aria-label="Ir al inicio"
+            className="cefe-brand order-1 flex shrink-0 items-center"
+          >
+            <img
+              src="/logo.png"
+              alt={nombre}
+              className="h-[46px] w-auto object-contain sm:h-[54px]"
+            />
+          </Link>
 
-          <AccesoGoogle />
-          <BotonCarrito />
+          <Buscador className="order-3 w-full sm:order-2 sm:min-w-0 sm:flex-1 sm:max-w-2xl" />
+
+          <div className="cefe-header-actions order-2 ml-auto flex shrink-0 items-center gap-2 sm:order-3">
+
+            {n && (
+              <a
+                href={`https://wa.me/${n}`}
+                aria-label="Soporte por WhatsApp"
+                className="cefe-header-whatsapp inline-flex h-10 items-center justify-center gap-2 rounded-xl px-3 text-xs font-bold transition sm:h-11 sm:px-4"
+              >
+                <FaWhatsapp className="h-5 w-5" />
+                <span className="hidden md:inline">
+                  Soporte
+                </span>
+              </a>
+            )}
+
+            <AccesoGoogle />
+
+            <BotonCarrito />
+
+          </div>
         </div>
-
-        <Buscador className="order-3 w-full sm:order-2 sm:w-auto sm:max-w-md sm:flex-1" />
       </div>
     </header>
   );

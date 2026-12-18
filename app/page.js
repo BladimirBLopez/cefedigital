@@ -17,7 +17,7 @@ import {
   FiArrowRight,
   FiStar,
   FiClock,
-  FiShoppingBag,
+  FiMonitor,
   FiCheckCircle,
   FiCreditCard,
   FiLayers
@@ -76,37 +76,35 @@ async function contarProductos({ nombres = null, q = null }) {
   return r ? r.n : 0;
 }
 
+
 function Fila({ titulo, items, verTodos, Icono = FiGrid }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="cefe-section mt-12">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="cefe-section-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
+    <section className="cefe-section cefe-showcase-section-v3 mt-12">
+      <div className="cefe-section-heading-v3">
+        <div className="cefe-section-heading-main-v3">
+          <span className="cefe-section-icon-v3">
             <Icono className="h-5 w-5" />
           </span>
-          <div className="min-w-0">
-            <h2 className="truncate text-lg font-extrabold tracking-tight text-marino sm:text-xl">
-              {titulo}
-            </h2>
-            <p className="text-[11px] text-neutral-400">
-              Descubre nuestros productos
+          <div className="cefe-section-copy-v3">
+            <p className="cefe-section-eyebrow-v3">CEFE DIGITAL</p>
+            <h2 className="cefe-section-title-v3">{titulo}</h2>
+            <p className="cefe-section-subtitle-v3">
+              Descubre opciones seleccionadas para ti.
             </p>
           </div>
         </div>
 
         {verTodos && (
-          <Link
-            href={verTodos}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-intenso transition hover:bg-blue-50"
-          >
-            Ver todos <FiArrowRight />
+          <Link href={verTodos} className="cefe-section-link-v3">
+            <span>Ver colección</span>
+            <FiArrowRight />
           </Link>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div className="cefe-product-grid-v3">
         {items.map((p) => (
           <TarjetaProducto key={p.slug} p={p} />
         ))}
@@ -119,33 +117,30 @@ function FilaJuegos({ juegos }) {
   if (!juegos || juegos.length === 0) return null;
 
   return (
-    <section className="cefe-section mt-12">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="cefe-section-icon flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
+    <section className="cefe-section cefe-showcase-section-v3 cefe-gaming-section-v3 mt-12">
+      <div className="cefe-section-heading-v3">
+        <div className="cefe-section-heading-main-v3">
+          <span className="cefe-section-icon-v3 cefe-gaming-icon-v3">
             <FiZap className="h-5 w-5" />
           </span>
-          <div>
-            <h2 className="text-lg font-extrabold text-marino sm:text-xl">
-              Recargas de juegos
-            </h2>
-            <p className="text-[11px] text-neutral-400">
-              Tus juegos favoritos
+          <div className="cefe-section-copy-v3">
+            <p className="cefe-section-eyebrow-v3">GAMING</p>
+            <h2 className="cefe-section-title-v3">Recargas de juegos</h2>
+            <p className="cefe-section-subtitle-v3">
+              Tus juegos favoritos, en un solo lugar.
             </p>
           </div>
         </div>
 
         {juegos.length === 24 && (
-          <Link
-            href="/?juegos=1"
-            className="text-xs font-bold text-intenso hover:underline"
-          >
-            Ver todos →
+          <Link href="/?juegos=1" className="cefe-section-link-v3">
+            <span>Ver todos</span>
+            <FiArrowRight />
           </Link>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div className="cefe-product-grid-v3">
         {juegos.map((j) => (
           <TarjetaJuego key={j.id} j={j} />
         ))}
@@ -299,37 +294,37 @@ export default async function Home({ searchParams }) {
 
         {!catalogo && (
           <>
-            {/* BANNER PRINCIPAL */}
-            <section className="cefe-hero relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#05091f] via-[#111d55] to-[#064e8a] px-6 py-9 text-white shadow-2xl sm:px-10 sm:py-12 lg:px-14 lg:py-14">
 
-              <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
+            {/* BANNER PRINCIPAL V3 */}
+            <section className="cefe-hero-v3 relative isolate overflow-hidden px-6 py-9 text-white sm:px-9 sm:py-11 lg:px-12 lg:py-14">
 
-              <div className="relative z-10 grid items-center gap-8 sm:grid-cols-[1fr_220px] lg:grid-cols-[1fr_280px]">
+              <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.08fr_.92fr]">
 
-                <div>
-                  <span className="cefe-holiday-pill inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 backdrop-blur">
-                    <FiZap className="h-4 w-4" />
-                    NAVIDAD GAMER · {aj.nombre_tienda}
-                  </span>
+                <div className="cefe-hero-v3-copy">
 
-                  <h1 className="mt-6 max-w-xl text-3xl font-black leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl">
+                  <div className="cefe-hero-v3-eyebrow inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em]">
+                    <span className="cefe-hero-v3-status" />
+                    TU TIENDA DIGITAL · {aj.nombre_tienda}
+                  </div>
+
+                  <h1 className="mt-6 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">
                     Tu mundo digital,
-                    <span className="cefe-neon-text mt-1 block text-cyan-300">
-                      en un solo lugar.
+                    <span className="cefe-hero-v3-highlight block">
+                      comienza aquí.
                     </span>
                   </h1>
 
-                  <p className="mt-4 max-w-md text-sm leading-7 text-blue-100 sm:text-base">
-                    Streaming, licencias y recargas digitales.
-                    Encuentra lo que buscas y compra de manera
-                    rápida, sencilla y segura.
+                  <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+                    Descubre entretenimiento, recargas para tus juegos,
+                    tarjetas digitales y licencias. Todo lo que necesitas,
+                    en una sola tienda y con atención personalizada.
                   </p>
 
-                  <div className="mt-7 flex flex-wrap gap-3">
+                  <div className="mt-8 flex flex-wrap gap-3">
+
                     <Link
                       href="/?todos=1"
-                      className="cefe-hero-primary inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-[#01075D] shadow-lg transition hover:-translate-y-0.5"
+                      className="cefe-hero-v3-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold transition"
                     >
                       Explorar catálogo
                       <FiArrowRight />
@@ -337,30 +332,101 @@ export default async function Home({ searchParams }) {
 
                     <Link
                       href="/garantia"
-                      className="cefe-hero-secondary inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition"
+                      className="cefe-hero-v3-secondary inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-bold transition"
                     >
                       <FiShield />
-                      Nuestra garantía
+                      Comprar con confianza
                     </Link>
+
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-slate-300">
+
+                    <span className="inline-flex items-center gap-2">
+                      <FiCheckCircle className="text-cyan-300" />
+                      Pago por QR
+                    </span>
+
+                    <span className="inline-flex items-center gap-2">
+                      <FiCheckCircle className="text-cyan-300" />
+                      Atención personalizada
+                    </span>
+
+                    <span className="inline-flex items-center gap-2">
+                      <FiCheckCircle className="text-cyan-300" />
+                      Compra protegida
+                    </span>
+
                   </div>
                 </div>
 
-                <div className="hidden items-center justify-center sm:flex">
-                  <div className="cefe-hero-showcase relative flex h-48 w-48 flex-col items-center justify-center rounded-[32px] border border-white/20 bg-white/10 shadow-2xl backdrop-blur-md lg:h-56 lg:w-56">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-[#1745B8] shadow-xl lg:h-24 lg:w-24">
-                      <FiShoppingBag className="h-11 w-11 lg:h-14 lg:w-14" />
+                <div className="cefe-hero-v3-art relative mx-auto w-full max-w-[410px]" aria-hidden="true">
+
+                  <div className="cefe-hero-v3-window relative overflow-hidden rounded-[28px] p-5 sm:p-7">
+
+                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
+
+                      <div className="flex items-center gap-2">
+                        <span className="cefe-hero-v3-mini-icon flex h-9 w-9 items-center justify-center rounded-xl">
+                          <FiZap className="h-5 w-5" />
+                        </span>
+
+                        <span className="text-xs font-black tracking-widest">
+                          CEFE DIGITAL
+                        </span>
+                      </div>
+
+                      <span className="cefe-hero-v3-online rounded-full px-3 py-1.5 text-[9px] font-bold tracking-wider">
+                        DIGITAL STORE
+                      </span>
+
                     </div>
-                    <span className="mt-5 text-lg font-black tracking-widest">
-                      CEFE DIGITAL
-                    </span>
-                    <span className="mt-1 text-xs text-blue-100">
-                      Tu tienda online
-                    </span>
-                    <div className="absolute -right-3 -top-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-300 text-[#01075D] shadow-lg">
-                      <FiZap className="h-6 w-6" />
+
+                    <div className="cefe-hero-v3-device mx-auto mt-7 flex h-36 w-36 items-center justify-center rounded-[35px] sm:h-40 sm:w-40">
+
+                      <FiMonitor className="h-20 w-20 sm:h-24 sm:w-24" />
+
                     </div>
+
+                    <div className="mt-6 text-center">
+
+                      <p className="text-[10px] font-bold uppercase tracking-[.25em] text-cyan-300">
+                        TODO EN UN SOLO LUGAR
+                      </p>
+
+                      <p className="mt-2 text-2xl font-black tracking-tight text-white">
+                        Eleva tu experiencia.
+                      </p>
+
+                      <p className="mt-2 text-xs text-slate-400">
+                        Gaming · Streaming · Licencias
+                      </p>
+
+                    </div>
+
+                    <div className="mt-7 grid grid-cols-3 gap-2">
+
+                      <div className="cefe-hero-v3-category flex flex-col items-center gap-2 rounded-xl px-2 py-3">
+                        <FiMonitor className="h-5 w-5" />
+                        <span>Streaming</span>
+                      </div>
+
+                      <div className="cefe-hero-v3-category flex flex-col items-center gap-2 rounded-xl px-2 py-3">
+                        <FiZap className="h-5 w-5" />
+                        <span>Gaming</span>
+                      </div>
+
+                      <div className="cefe-hero-v3-category flex flex-col items-center gap-2 rounded-xl px-2 py-3">
+                        <FiShield className="h-5 w-5" />
+                        <span>Digital</span>
+                      </div>
+
+                    </div>
+
                   </div>
+
                 </div>
+
               </div>
             </section>
 
