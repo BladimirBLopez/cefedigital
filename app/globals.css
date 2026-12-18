@@ -2381,3 +2381,149 @@ body {
 }
 
 /* ===== FIN CEFE BLOQUE 9.3 ===== */
+
+
+
+/* ===== CEFE NAVIDAD 2026 - PREMIUM ===== */
+
+.cefe-holiday-strip {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+  padding: 15px 21px;
+  overflow: hidden;
+  color: #fff;
+  border: 1px solid rgba(225,194,126,.38);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(229,195,119,.19),transparent 35%),
+    linear-gradient(105deg,#12372e,#195441 55%,#263e61);
+  box-shadow: 0 12px 28px rgba(22,53,47,.13);
+}
+
+.cefe-holiday-strip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  right: 17%;
+  top: -125px;
+  border: 1px solid rgba(244,218,161,.28);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(244,218,161,.045),
+    0 0 0 46px rgba(244,218,161,.03);
+}
+
+.cefe-holiday-copy,
+.cefe-holiday-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.cefe-holiday-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f1d596;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.cefe-holiday-kicker span {
+  font-size: 15px;
+  animation: cefeStarGlow 2.5s ease-in-out infinite;
+}
+
+.cefe-holiday-message {
+  margin-top: 5px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+}
+
+.cefe-holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 9px 13px;
+  color: #f7e7bd;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(239,213,160,.35);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cefe-christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: .30;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(2px 2px at 120px 160px,rgba(225,195,132,.8) 98%,transparent),
+    radial-gradient(3px 3px at 190px 40px,rgba(255,255,255,.8) 98%,transparent);
+  background-size: 240px 260px;
+  animation: cefeSnowfall 20s linear infinite;
+}
+
+.cefe-christmas-snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 70px 100px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(2px 2px at 180px 220px,rgba(225,195,132,.75) 98%,transparent);
+  background-size: 340px 360px;
+  animation: cefeSnowfall 30s linear infinite;
+}
+
+@keyframes cefeSnowfall {
+  to {
+    background-position: 0 520px;
+  }
+}
+
+@keyframes cefeStarGlow {
+  0%,100% { opacity: .75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media(max-width:640px) {
+  .cefe-holiday-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .cefe-holiday-message {
+    font-size: 13px;
+  }
+
+  .cefe-holiday-pill {
+    padding: 7px 11px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .cefe-christmas-snow,
+  .cefe-christmas-snow::after,
+  .cefe-holiday-kicker span {
+    animation: none;
+  }
+}
+
+/* ===== FIN CEFE NAVIDAD 2026 ===== */

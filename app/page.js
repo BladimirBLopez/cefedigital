@@ -359,6 +359,22 @@ export default async function Home({ searchParams }) {
       />
 
       <main className="cefe-main mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+        <div className="cefe-christmas-snow" aria-hidden="true" />
+
+        <section className="cefe-holiday-strip" aria-label="Edicion navidena">
+          <div className="cefe-holiday-copy">
+            <p className="cefe-holiday-kicker">
+              <span aria-hidden="true">✦</span>
+              CEFE DIGITAL · EDICION NAVIDENA
+            </p>
+            <p className="cefe-holiday-message">
+              Regala entretenimiento. Comparte momentos.
+            </p>
+          </div>
+          <span className="cefe-holiday-pill">
+            <span aria-hidden="true">❄</span> Felices fiestas
+          </span>
+        </section>
 
         {!catalogo && (
           <>
