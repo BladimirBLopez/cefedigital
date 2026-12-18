@@ -36,20 +36,20 @@ export default function TarjetaProducto({ p }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <span className="mb-2 inline-flex w-fit max-w-full truncate rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
+      <div className="flex flex-1 flex-col p-3">
+        <span className="mb-1.5 inline-flex w-fit max-w-full truncate rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
           {p.categoria || "Producto digital"}
         </span>
 
         <Link
           href={`/producto/${p.slug}`}
-          className="line-clamp-2 min-h-[40px] text-sm font-bold leading-5 text-marino transition-colors group-hover:text-intenso"
+          className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-marino transition-colors group-hover:text-intenso"
         >
           {nombre}
         </Link>
 
-        <div className="mt-auto pt-4">
-          <div className="mb-3">
+        <div className="mt-auto pt-3">
+          <div className="mb-2">
             {p.con_planes && (
               <p className="text-[11px] font-medium text-neutral-400">
                 Desde

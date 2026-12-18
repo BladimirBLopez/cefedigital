@@ -29,18 +29,18 @@ export default function TarjetaJuego({ j }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <span className="mb-2 inline-flex w-fit rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
+      <div className="flex flex-1 flex-col p-3">
+        <span className="mb-1.5 inline-flex w-fit rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
           {j.categoria === "gift_card"
             ? "Tarjeta de regalo"
             : "Recarga de juego"}
         </span>
 
-        <p className="line-clamp-2 min-h-[40px] text-sm font-bold leading-5 text-marino transition-colors group-hover:text-intenso">
+        <p className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-marino transition-colors group-hover:text-intenso">
           {j.nombre}
         </p>
 
-        <div className="mt-auto border-t border-neutral-100 pt-3">
+        <div className="mt-auto border-t border-neutral-100 pt-2.5">
           <p className="text-[11px] font-medium text-neutral-400">
             {n} {n === 1 ? "paquete disponible" : "paquetes disponibles"}
           </p>
@@ -51,7 +51,7 @@ export default function TarjetaJuego({ j }) {
               : "Consultar precio"}
           </p>
 
-          <p className="mt-3 text-xs font-bold text-intenso transition-colors group-hover:text-marino">
+          <p className="mt-2.5 text-xs font-bold text-intenso transition-colors group-hover:text-marino">
             Ver paquetes →
           </p>
         </div>

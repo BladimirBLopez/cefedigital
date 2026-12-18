@@ -450,7 +450,7 @@ export default async function Home({ searchParams }) {
 
             <nav
               aria-label="Categorías"
-              className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0"
+              className="categoria-scrollbar -mx-4 flex gap-3 overflow-x-auto overscroll-x-contain touch-pan-x px-4 pb-3 sm:mx-0 sm:px-0"
             >
               {[{ categoria: null }, ...cats].map((c) => {
                 const activa = c.categoria

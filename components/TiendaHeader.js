@@ -23,22 +23,37 @@ function Buscador({ className = "" }) {
 
 export default function TiendaHeader({ nombre, whatsapp }) {
   const n = limpiarWhatsapp(whatsapp);
+
   return (
     <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-        <Link href="/" className="order-1 flex shrink-0 items-center font-semibold text-marino">
-          <img src="/logo.png" alt={nombre} className="h-12 w-auto" />
+        <Link
+          href="/"
+          className="order-1 flex shrink-0 items-center font-semibold text-marino"
+        >
+          <img
+            src="/logo.png"
+            alt={nombre}
+            className="h-[54px] w-auto"
+          />
         </Link>
+
         <div className="order-2 flex items-center gap-2 sm:order-3">
           {n && (
-            <a href={`https://wa.me/${n}`} className="flex items-center gap-1.5 text-xs font-semibold text-marino bg-esmeralda hover:brightness-95 rounded-full px-3 py-2">
+            <a
+              href={`https://wa.me/${n}`}
+              className="flex items-center gap-1.5 rounded-full bg-esmeralda px-3 py-2 text-xs font-semibold text-marino hover:brightness-95"
+            >
               <FaWhatsapp className="h-4 w-4" />
-              <span className="hidden sm:inline">Soporte por WhatsApp</span><span className="sm:hidden">Soporte</span>
+              <span className="hidden sm:inline">Soporte por WhatsApp</span>
+              <span className="sm:hidden">Soporte</span>
             </a>
           )}
+
           <AccesoGoogle />
           <BotonCarrito />
         </div>
+
         <Buscador className="order-3 w-full sm:order-2 sm:w-auto sm:max-w-md sm:flex-1" />
       </div>
     </header>
