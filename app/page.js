@@ -77,7 +77,7 @@ async function contarProductos({ nombres = null, q = null }) {
 }
 
 
-function Fila({ titulo, items, verTodos, Icono = FiGrid }) {
+function Fila({ titulo, items, verTodos, Icono = FiGrid, subtitulo = "Explora productos seleccionados de esta categoría." }) {
   if (!items || items.length === 0) return null;
 
   return (
@@ -91,7 +91,7 @@ function Fila({ titulo, items, verTodos, Icono = FiGrid }) {
             <p className="cefe-section-eyebrow-v3">CEFE DIGITAL</p>
             <h2 className="cefe-section-title-v3">{titulo}</h2>
             <p className="cefe-section-subtitle-v3">
-              Descubre opciones seleccionadas para ti.
+              {subtitulo}
             </p>
           </div>
         </div>
@@ -127,7 +127,7 @@ function FilaJuegos({ juegos }) {
             <p className="cefe-section-eyebrow-v3">GAMING</p>
             <h2 className="cefe-section-title-v3">Recargas de juegos</h2>
             <p className="cefe-section-subtitle-v3">
-              Tus juegos favoritos, en un solo lugar.
+              Explora los títulos disponibles y encuentra tu próxima recarga.
             </p>
           </div>
         </div>
@@ -304,20 +304,20 @@ export default async function Home({ searchParams }) {
 
                   <div className="cefe-hero-v3-eyebrow inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em]">
                     <span className="cefe-hero-v3-status" />
-                    TU TIENDA DIGITAL · {aj.nombre_tienda}
+                    TU UNIVERSO DIGITAL · {aj.nombre_tienda}
                   </div>
 
                   <h1 className="mt-6 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">
-                    Tu mundo digital,
+                    Todo tu universo digital,
                     <span className="cefe-hero-v3-highlight block">
-                      comienza aquí.
+                      a un clic.
                     </span>
                   </h1>
 
                   <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-                    Descubre entretenimiento, recargas para tus juegos,
-                    tarjetas digitales y licencias. Todo lo que necesitas,
-                    en una sola tienda y con atención personalizada.
+                    Encuentra tus plataformas favoritas, recargas Gaming,
+                    tarjetas digitales y herramientas de productividad.
+                    Explora el catálogo, paga por QR y recibe atención personalizada.
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3">
@@ -326,16 +326,16 @@ export default async function Home({ searchParams }) {
                       href="/?todos=1"
                       className="cefe-hero-v3-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold transition"
                     >
-                      Explorar catálogo
+                      Explorar productos
                       <FiArrowRight />
                     </Link>
 
                     <Link
-                      href="/garantia"
+                      href="/?juegos=1"
                       className="cefe-hero-v3-secondary inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-bold transition"
                     >
-                      <FiShield />
-                      Comprar con confianza
+                      <FiZap />
+                      Ver recargas Gaming
                     </Link>
 
                   </div>
@@ -354,7 +354,7 @@ export default async function Home({ searchParams }) {
 
                     <span className="inline-flex items-center gap-2">
                       <FiCheckCircle className="text-cyan-300" />
-                      Compra protegida
+                      Garantía
                     </span>
 
                   </div>
@@ -395,11 +395,11 @@ export default async function Home({ searchParams }) {
                       </p>
 
                       <p className="mt-2 text-2xl font-black tracking-tight text-white">
-                        Eleva tu experiencia.
+                        Conecta con lo que te gusta.
                       </p>
 
                       <p className="mt-2 text-xs text-slate-400">
-                        Gaming · Streaming · Licencias
+                        Gaming · Streaming · Software
                       </p>
 
                     </div>
@@ -418,7 +418,7 @@ export default async function Home({ searchParams }) {
 
                       <div className="cefe-hero-v3-category flex flex-col items-center gap-2 rounded-xl px-2 py-3">
                         <FiShield className="h-5 w-5" />
-                        <span>Digital</span>
+                        <span>Software</span>
                       </div>
 
                     </div>
@@ -433,9 +433,9 @@ export default async function Home({ searchParams }) {
             {/* VENTAJAS */}
             <section className="cefe-feature-grid mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
               {[
-                [FiCreditCard, "Pago por QR", "Fácil y seguro"],
-                [FiClock, "Atención 24/7", "Estamos disponibles"],
-                [FiShield, "Garantía", "Compra protegida"]
+                [FiCreditCard, "Pago por QR", "Simple y práctico"],
+                [FiMessageCircle, "Atención personalizada", "Estamos para ayudarte"],
+                [FiShield, "Garantía", "Compra con confianza"]
               ].map(([Icono, titulo, detalle]) => (
                 <div
                   key={titulo}
@@ -460,10 +460,10 @@ export default async function Home({ searchParams }) {
             <section className="cefe-steps mt-6 rounded-2xl border border-neutral-100 bg-slate-50 px-4 py-5 sm:px-7">
               <div className="mb-4 text-center">
                 <h2 className="text-sm font-extrabold text-marino">
-                  Comprar es muy sencillo
+                  Tu compra, en tres pasos
                 </h2>
                 <p className="mt-1 text-xs text-neutral-400">
-                  Tres pasos para disfrutar tu producto
+                  Un proceso sencillo para disfrutar de tus productos digitales
                 </p>
               </div>
 
@@ -498,11 +498,11 @@ export default async function Home({ searchParams }) {
                 <div className="flex items-center gap-2">
                   <FiLayers className="h-5 w-5 text-intenso" />
                   <h2 className="text-lg font-extrabold text-marino">
-                    Explora por categorías
+                    Encuentra lo que buscas
                   </h2>
                 </div>
                 <p className="mt-1 text-xs text-neutral-400">
-                  Encuentra fácilmente lo que necesitas
+                  Explora nuestras categorías y descubre nuevas opciones
                 </p>
               </div>
 
@@ -510,7 +510,7 @@ export default async function Home({ searchParams }) {
                 href="/?todos=1"
                 className="text-xs font-bold text-intenso hover:underline"
               >
-                Ver catálogo →
+                Ver todo el catálogo →
               </Link>
             </div>
 
@@ -723,13 +723,15 @@ export default async function Home({ searchParams }) {
 
             <Fila
               titulo="Productos destacados"
+              subtitulo="Una selección de productos para descubrir lo mejor de la tienda."
               items={destacados}
               verTodos="/?todos=1"
               Icono={FiStar}
             />
 
             <Fila
-              titulo="Recién agregados"
+              titulo="Novedades digitales"
+              subtitulo="Conoce los últimos productos incorporados al catálogo."
               items={novedades}
               verTodos="/?todos=1"
               Icono={FiClock}
@@ -752,13 +754,13 @@ export default async function Home({ searchParams }) {
               </span>
 
               <h2 className="mt-4 text-xl font-black text-marino sm:text-2xl">
-                Compra con tranquilidad
+                Compra con respaldo y tranquilidad
               </h2>
 
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-neutral-500">
-                Queremos que disfrutes tus productos digitales
-                con confianza. Conoce nuestras condiciones
-                de garantía y recibe atención personalizada.
+                Descubre nuestras condiciones de garantía y
+                disfruta de una experiencia de compra con
+                atención personalizada y respaldo.
               </p>
 
               <Link

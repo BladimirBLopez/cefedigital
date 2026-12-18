@@ -1575,3 +1575,569 @@ body {
 }
 
 /* ===== FIN CEFE BLOQUE 7 PREMIUM ===== */
+
+
+/* ===== CEFE BLOQUE 9 - TECH MARKETPLACE PREMIUM ===== */
+
+:root {
+  --cefe-bg: #f5f7fc;
+  --cefe-ink: #111b35;
+  --cefe-muted: #718099;
+  --cefe-primary: #3658d4;
+  --cefe-accent: #0ca9c7;
+  --cefe-line: #e5eaf3;
+}
+
+/* FONDO Y CONTENEDOR */
+
+html {
+  background: var(--cefe-bg);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 0% 10%, rgba(76,103,220,.065), transparent 33%),
+    radial-gradient(ellipse at 100% 50%, rgba(10,174,201,.045), transparent 32%),
+    var(--cefe-bg);
+}
+
+.cefe-main {
+  padding-top: 28px;
+  padding-bottom: 75px;
+}
+
+/* LOGOTIPO Y NAVEGACION */
+
+.cefe-header {
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(224,231,242,.9);
+  box-shadow: 0 5px 25px rgba(20,35,75,.045);
+}
+
+.cefe-brand img {
+  display: block;
+  max-width: 210px;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.cefe-search {
+  border-radius: 15px;
+}
+
+.cefe-search:focus {
+  border-color: #91a9f5;
+}
+
+/* HERO */
+
+.cefe-hero-v3 {
+  min-height: 390px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  border-radius: 32px;
+  border-color: rgba(148,163,255,.22);
+  background:
+    radial-gradient(ellipse at 90% 5%,rgba(91,110,255,.32),transparent 35%),
+    radial-gradient(ellipse at 5% 100%,rgba(0,190,208,.18),transparent 38%),
+    linear-gradient(118deg,#10172c 0%,#18264b 55%,#202f60 100%);
+  box-shadow: 0 25px 65px rgba(24,38,85,.19);
+}
+
+.cefe-hero-v3-copy h1 {
+  max-width: 720px;
+  font-size: clamp(2.3rem,4.2vw,4rem);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+}
+
+.cefe-hero-v3-copy > p {
+  max-width: 550px;
+  color: #c2cde1;
+  line-height: 1.85;
+}
+
+.cefe-hero-v3-eyebrow {
+  border-radius: 999px;
+  letter-spacing: .13em;
+}
+
+.cefe-hero-v3-highlight {
+  background: linear-gradient(90deg,#75d8ff,#a5edee,#b8baff);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.cefe-hero-v3-primary {
+  min-height: 49px;
+  border-radius: 13px;
+}
+
+.cefe-hero-v3-secondary {
+  min-height: 49px;
+  border-radius: 13px;
+}
+
+.cefe-hero-v3-window {
+  max-width: 410px;
+  border-radius: 27px;
+  box-shadow:
+    0 28px 65px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.cefe-hero-v3-device {
+  border-radius: 38px;
+}
+
+/* BENEFICIOS */
+
+.cefe-feature-grid {
+  gap: 13px;
+  margin-top: 19px;
+}
+
+.cefe-feature-card {
+  min-height: 94px;
+  border-radius: 19px;
+  border-color: #e5eaf3;
+  box-shadow: 0 6px 22px rgba(22,39,78,.035);
+}
+
+.cefe-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #edf2ff;
+  color: #405bd1;
+}
+
+/* PASOS DE COMPRA */
+
+.cefe-steps {
+  margin-top: 19px;
+  border-radius: 23px;
+  background: linear-gradient(145deg,#fff,#f9fbff);
+  border-color: #e5eaf3;
+}
+
+.cefe-steps h2 {
+  font-size: 18px;
+  letter-spacing: -.035em;
+}
+
+.cefe-step-number {
+  width: 44px;
+  height: 44px;
+}
+
+/* CATEGORIAS */
+
+.cefe-category-nav {
+  gap: 15px;
+  padding-top: 9px;
+  padding-bottom: 18px;
+}
+
+.cefe-category-nav > a {
+  width: 105px;
+  min-width: 105px;
+  gap: 9px;
+}
+
+.cefe-category-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+}
+
+.cefe-category-icon:not(.border-intenso) {
+  background: linear-gradient(145deg,#fff,#f9faff);
+  border-color: #e3e9f3;
+  box-shadow: 0 5px 17px rgba(30,48,90,.05);
+}
+
+.cefe-category-icon.border-intenso {
+  background: linear-gradient(145deg,#5269e9,#354bc0);
+}
+
+.cefe-category-nav a > span:last-child {
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* ENCABEZADOS DE SECCION */
+
+.cefe-showcase-section-v3 {
+  margin-top: 51px;
+}
+
+.cefe-section-heading-v3 {
+  margin-bottom: 23px;
+}
+
+.cefe-section-icon-v3 {
+  width: 51px;
+  height: 51px;
+  border-radius: 16px;
+}
+
+.cefe-section-title-v3 {
+  color: #111d3a;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+
+.cefe-section-subtitle-v3 {
+  color: #8290a8;
+  font-size: 12px;
+}
+
+.cefe-section-link-v3 {
+  border-radius: 12px;
+  min-height: 42px;
+}
+
+/* TARJETAS DE PRODUCTOS */
+
+.cefe-product-grid-v3 {
+  gap: 17px;
+}
+
+.cefe-product-card-v3 {
+  height: 100%;
+  border: 1px solid #e5eaf3;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(24,40,80,.045);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+.cefe-product-card-v3:hover {
+  transform: translateY(-5px);
+  border-color: #bdcbf5;
+  box-shadow: 0 17px 38px rgba(33,52,105,.12);
+}
+
+.cefe-product-media-v3 {
+  aspect-ratio: 1.18 / 1;
+  border-bottom: 1px solid #edf0f6;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(93,116,231,.12),transparent 60%),
+    linear-gradient(145deg,#f9faff,#eef2fa);
+}
+
+.cefe-product-media-badge {
+  top: 13px;
+  left: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #4257bd;
+  background: rgba(255,255,255,.94);
+  font-size: 8px;
+  letter-spacing: .11em;
+  box-shadow: 0 3px 10px rgba(25,40,80,.055);
+}
+
+.cefe-product-image-v3 {
+  padding: 21px;
+  object-fit: contain;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.cefe-product-card-v3:hover .cefe-product-image-v3 {
+  transform: scale(1.07);
+}
+
+.cefe-product-info-v3 {
+  padding: 16px;
+}
+
+.cefe-product-category-v3 {
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: #465bc4;
+  background: #f0f3ff;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .045em;
+}
+
+.cefe-product-title-v3 {
+  min-height: 43px;
+  margin-top: 11px;
+  color: #182440;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+
+.cefe-product-card-v3:hover .cefe-product-title-v3 {
+  color: #3e59ce;
+}
+
+.cefe-product-price-area-v3 {
+  margin-top: 15px;
+  padding-top: 13px;
+  gap: 10px;
+  border-color: #e9edf5;
+}
+
+.cefe-product-price-v3 {
+  color: #17264a;
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: -.05em;
+}
+
+.cefe-product-price-consult-v3 {
+  color: #12825d;
+  font-size: 13px;
+}
+
+.cefe-product-card-v3 .cefe-buy-button {
+  min-height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#4058cf,#526bea);
+  box-shadow: 0 5px 13px rgba(65,85,207,.16);
+  font-size: 11px;
+  font-weight: 850;
+  transition: .2s ease;
+}
+
+.cefe-product-card-v3 .cefe-buy-button:hover:not(:disabled) {
+  background: linear-gradient(110deg,#3047b7,#435ad3);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(65,85,207,.22);
+}
+
+/* TARJETAS GAMING */
+
+.cefe-game-card-v3 .cefe-product-media-v3 {
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(132,99,255,.3),transparent 65%),
+    linear-gradient(145deg,#151a32,#25234d 65%,#30245d);
+  border-bottom-color: rgba(255,255,255,.08);
+}
+
+.cefe-game-card-v3 .cefe-product-media-v3::after {
+  background: linear-gradient(180deg,rgba(255,255,255,.07),transparent 40%);
+}
+
+.cefe-game-card-v3 .cefe-product-image-v3 {
+  padding: 23px;
+  filter: drop-shadow(0 9px 17px rgba(0,0,0,.18));
+}
+
+.cefe-game-card-v3 .cefe-product-media-badge {
+  color: #6845c8;
+  background: #fff;
+}
+
+.cefe-game-card-v3 .cefe-product-category-v3 {
+  color: #6945c5;
+  background: #f2edff;
+}
+
+.cefe-gaming-section-v3 .cefe-section-icon-v3 {
+  background: linear-gradient(145deg,#8759eb,#5342bd);
+  box-shadow: 0 8px 19px rgba(105,75,205,.2);
+}
+
+.cefe-game-packages-v3 {
+  color: #8490a7;
+  font-size: 11px;
+}
+
+.cefe-game-link-v3 {
+  color: #4b59c9;
+  font-weight: 850;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 641px) {
+  .cefe-product-price-area-v3 {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .cefe-product-price-info-v3 {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cefe-product-card-v3 .cefe-buy-button {
+    width: auto;
+    min-width: 116px;
+    flex-shrink: 0;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cefe-main {
+    padding-top: 19px;
+    padding-bottom: 48px;
+  }
+
+  .cefe-hero-v3 {
+    padding: 28px 19px !important;
+    border-radius: 24px;
+  }
+
+  .cefe-hero-v3-copy h1 {
+    font-size: clamp(2rem,8.3vw,2.65rem);
+    line-height: 1.09;
+  }
+
+  .cefe-hero-v3-copy > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .cefe-hero-v3-window {
+    border-radius: 21px;
+  }
+
+  .cefe-feature-grid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .cefe-feature-card {
+    min-height: 92px;
+    padding: 10px 5px;
+    border-radius: 15px;
+  }
+
+  .cefe-feature-card .text-\[11px\] {
+    font-size: 10px;
+  }
+
+  .cefe-steps {
+    padding: 21px 12px;
+    border-radius: 19px;
+  }
+
+  .cefe-category-nav {
+    gap: 11px;
+  }
+
+  .cefe-category-nav > a {
+    width: 83px;
+    min-width: 83px;
+  }
+
+  .cefe-category-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+  }
+
+  .cefe-showcase-section-v3 {
+    margin-top: 39px;
+  }
+
+  .cefe-section-heading-v3 {
+    margin-bottom: 16px;
+  }
+
+  .cefe-section-title-v3 {
+    font-size: 18px;
+  }
+
+  .cefe-section-subtitle-v3 {
+    font-size: 10px;
+  }
+
+  .cefe-section-icon-v3 {
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+  }
+
+  .cefe-product-grid-v3 {
+    gap: 11px;
+  }
+
+  .cefe-product-card-v3 {
+    border-radius: 17px;
+  }
+
+  .cefe-product-media-v3 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .cefe-product-media-badge {
+    top: 8px;
+    left: 8px;
+    padding: 5px 7px;
+    font-size: 7px;
+  }
+
+  .cefe-product-image-v3 {
+    padding: 12px;
+  }
+
+  .cefe-product-info-v3 {
+    padding: 11px;
+  }
+
+  .cefe-product-category-v3 {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .cefe-product-title-v3 {
+    min-height: 39px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .cefe-product-price-area-v3 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    margin-top: 11px;
+    padding-top: 10px;
+  }
+
+  .cefe-product-price-info-v3 {
+    min-height: 37px;
+  }
+
+  .cefe-product-price-v3 {
+    font-size: 18px;
+  }
+
+  .cefe-product-card-v3 .cefe-buy-button {
+    width: 100%;
+    min-height: 40px;
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+
+  .cefe-game-card-v3 .cefe-product-image-v3 {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cefe-product-card-v3,
+  .cefe-product-image-v3,
+  .cefe-buy-button {
+    transition: none;
+  }
+}
+
+/* ===== FIN CEFE BLOQUE 9 - TECH MARKETPLACE PREMIUM ===== */

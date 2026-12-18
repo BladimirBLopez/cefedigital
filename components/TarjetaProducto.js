@@ -3,10 +3,12 @@ import { optimizar } from "@/lib/imagen";
 import { iconoCategoria } from "@/lib/iconosCategoria";
 import AccionTarjeta from "./AccionTarjeta";
 import { limpiarNombre } from "@/lib/nombre-producto";
+import { etiquetaCategoria } from "@/lib/categorias-tienda";
 
 export default function TarjetaProducto({ p }) {
   const Icono = iconoCategoria(p.categoria);
   const nombre = limpiarNombre(p.nombre);
+  const categoriaVisible = etiquetaCategoria(p.categoria, p.nombre);
   const precio = Number(p.precio);
 
   const tienePrecio =
@@ -44,7 +46,7 @@ export default function TarjetaProducto({ p }) {
       <div className="cefe-product-info-v3">
 
         <span className="cefe-product-category-v3">
-          {p.categoria || "Producto digital"}
+          {categoriaVisible}
         </span>
 
         <Link
