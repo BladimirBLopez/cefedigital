@@ -160,7 +160,7 @@ export default function AccionTarjeta({ p }) {
           ? "Elegir plan"
           : "Agregar al carrito"
       }
-      className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-marino px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-intenso hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-intenso focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      className="cefe-buy-button flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-marino px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
     >
       {cargando ? (
         <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />

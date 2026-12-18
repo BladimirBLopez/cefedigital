@@ -6,7 +6,7 @@ import { FiShield, FiClock, FiCreditCard } from "react-icons/fi";
 export default function TiendaFooter({ nombre, whatsapp }) {
   const n = limpiarWhatsapp(whatsapp);
   return (
-    <footer className="mt-12 bg-marino text-white">
+    <footer className="cefe-footer mt-12 bg-marino text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 text-sm sm:grid-cols-3">
         <div>
           <p className="text-lg font-bold">{nombre}</p>

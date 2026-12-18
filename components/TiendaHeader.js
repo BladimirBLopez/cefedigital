@@ -15,7 +15,7 @@ function Buscador({ className = "" }) {
         maxLength={40}
         aria-label="Buscar productos"
         placeholder="Buscar productos..."
-        className="w-full rounded-full border border-neutral-200 bg-neutral-50 py-2.5 pl-9 pr-3 text-sm text-marino outline-none focus:border-intenso focus:bg-white"
+        className="cefe-search w-full rounded-full border border-neutral-200 bg-neutral-50 py-2.5 pl-9 pr-3 text-sm text-marino outline-none focus:border-intenso focus:bg-white"
       />
     </form>
   );
@@ -25,7 +25,7 @@ export default function TiendaHeader({ nombre, whatsapp }) {
   const n = limpiarWhatsapp(whatsapp);
 
   return (
-    <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur">
+    <header className="cefe-header sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
         <Link
           href="/"
@@ -42,7 +42,7 @@ export default function TiendaHeader({ nombre, whatsapp }) {
           {n && (
             <a
               href={`https://wa.me/${n}`}
-              className="flex items-center gap-1.5 rounded-full bg-esmeralda px-3 py-2 text-xs font-semibold text-marino hover:brightness-95"
+              className="cefe-whatsapp flex items-center gap-1.5 rounded-full bg-esmeralda px-3 py-2 text-xs font-semibold text-marino hover:brightness-95"
             >
               <FaWhatsapp className="h-4 w-4" />
               <span className="hidden sm:inline">Soporte por WhatsApp</span>

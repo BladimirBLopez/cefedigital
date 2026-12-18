@@ -15,11 +15,11 @@ export default function TarjetaProducto({ p }) {
     Number.isFinite(precio);
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/10">
+    <article className="cefe-product-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1">
       <Link
         href={`/producto/${p.slug}`}
         aria-label={`Ver ${nombre}`}
-        className="block aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50"
+        className="cefe-product-media block aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50"
       >
         {p.imagen_url ? (
           <img
@@ -31,19 +31,19 @@ export default function TarjetaProducto({ p }) {
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <Icono className="h-14 w-14 text-intenso/50" />
+            <Icono className="h-14 w-14 text-cyan-300/70" />
           </div>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-3">
-        <span className="mb-1.5 inline-flex w-fit max-w-full truncate rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
+        <span className="cefe-product-tag mb-1.5 inline-flex w-fit max-w-full truncate rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-intenso">
           {p.categoria || "Producto digital"}
         </span>
 
         <Link
           href={`/producto/${p.slug}`}
-          className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-marino transition-colors group-hover:text-intenso"
+          className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-slate-100 transition-colors group-hover:text-cyan-200"
         >
           {nombre}
         </Link>
@@ -57,11 +57,11 @@ export default function TarjetaProducto({ p }) {
             )}
 
             {tienePrecio ? (
-              <p className="whitespace-nowrap text-xl font-black tracking-tight text-marino">
+              <p className="whitespace-nowrap text-xl font-black tracking-tight text-white">
                 Bs {precio.toFixed(2)}
               </p>
             ) : (
-              <p className="text-sm font-bold text-intenso">
+              <p className="text-sm font-bold text-emerald-300">
                 Consultar precio
               </p>
             )}

@@ -1,9 +1,404 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { background: #ffffff; color: #01075D; }
 
-/* Navegacion horizontal de categorias: conserva el gesto tactil */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(34, 211, 238, .09), transparent 28%),
+    radial-gradient(ellipse at 90% 30%, rgba(239, 68, 68, .045), transparent 25%),
+    radial-gradient(ellipse at 70% 85%, rgba(34, 197, 94, .045), transparent 25%),
+    #f4f7ff;
+  color: #08122e;
+  overflow-x: hidden;
+}
+
+/* Nieve navideña sutil */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -100% 0 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: .13;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #38bdf8 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 120px 150px, #ffffff 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 200px 80px, #facc15 99%, transparent 100%);
+  background-size: 260px 260px, 320px 320px, 380px 380px;
+  animation: cefe-snow 30s linear infinite;
+}
+
+@keyframes cefe-snow {
+  from { transform: translateY(-5%); }
+  to { transform: translateY(45%); }
+}
+
+@keyframes cefe-glow {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes cefe-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.cefe-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Encabezado */
+.cefe-header {
+  z-index: 50;
+  background: rgba(255, 255, 255, .94);
+  border-bottom: 1px solid rgba(8, 145, 178, .18);
+  box-shadow: 0 8px 28px rgba(6, 18, 54, .07);
+}
+
+.cefe-search {
+  background: #f7faff;
+  transition: .25s ease;
+}
+
+.cefe-search:focus {
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, .13);
+}
+
+.cefe-whatsapp {
+  box-shadow: 0 4px 16px rgba(16, 185, 129, .2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cefe-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(16, 185, 129, .3);
+}
+
+/* Banner gamer navideño */
+.cefe-hero {
+  isolation: isolate;
+  border: 1px solid rgba(103, 232, 249, .3);
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(34, 211, 238, .26), transparent 32%),
+    radial-gradient(ellipse at 5% 95%, rgba(239, 68, 68, .16), transparent 30%),
+    radial-gradient(ellipse at 70% 100%, rgba(34, 197, 94, .15), transparent 35%),
+    linear-gradient(125deg, #05091f 0%, #111d55 48%, #064e8a 100%);
+  box-shadow:
+    0 22px 55px rgba(8, 18, 55, .2),
+    0 0 30px rgba(34, 211, 238, .09);
+}
+
+.cefe-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffffff 99%, transparent 100%),
+    radial-gradient(2px 2px at 140px 110px, #67e8f9 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 220px 40px, #facc15 99%, transparent 100%);
+  background-size: 260px 180px, 310px 220px, 370px 240px;
+  animation: cefe-snow 22s linear infinite;
+}
+
+.cefe-hero::after {
+  content: "✦  ❄  ✧";
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  z-index: 1;
+  color: rgba(255, 255, 255, .58);
+  font-size: 19px;
+  letter-spacing: .5rem;
+  pointer-events: none;
+  animation: cefe-glow 4s ease-in-out infinite;
+}
+
+.cefe-holiday-pill {
+  border-color: rgba(255, 255, 255, .3);
+  background: linear-gradient(
+    100deg,
+    rgba(239, 68, 68, .2),
+    rgba(34, 197, 94, .17),
+    rgba(34, 211, 238, .18)
+  );
+  box-shadow: 0 0 20px rgba(34, 211, 238, .1);
+}
+
+.cefe-neon-text {
+  background: linear-gradient(90deg, #67e8f9, #a5f3fc, #86efac, #67e8f9);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: cefe-shine 6s linear infinite;
+}
+
+.cefe-hero-primary {
+  box-shadow: 0 7px 25px rgba(34, 211, 238, .2);
+}
+
+.cefe-hero-primary:hover {
+  box-shadow: 0 10px 32px rgba(34, 211, 238, .4);
+  background: #ecfeff;
+}
+
+.cefe-hero-secondary:hover {
+  border-color: rgba(103, 232, 249, .8);
+  background: rgba(34, 211, 238, .13);
+  box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+}
+
+.cefe-hero-showcase {
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, .13),
+    inset 0 0 25px rgba(255, 255, 255, .06);
+}
+
+/* Ventajas */
+.cefe-feature-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(148, 163, 184, .2);
+  box-shadow: 0 7px 22px rgba(15, 23, 42, .045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cefe-feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ef4444, #facc15, #22c55e, #22d3ee);
+}
+
+.cefe-feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(8, 47, 73, .09);
+}
+
+.cefe-feature-icon,
+.cefe-section-icon {
+  background: linear-gradient(145deg, #e0f7ff, #edf2ff);
+  box-shadow: 0 4px 14px rgba(8, 145, 178, .1);
+}
+
+/* Pasos */
+.cefe-steps {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(34, 211, 238, .1), transparent 40%),
+    linear-gradient(135deg, #ffffff, #edf4ff);
+  border-color: rgba(56, 189, 248, .18);
+  box-shadow: 0 9px 25px rgba(15, 23, 42, .035);
+}
+
+.cefe-step-number {
+  background: linear-gradient(145deg, #173fbd, #08a8d0);
+  box-shadow: 0 5px 16px rgba(8, 145, 178, .25);
+}
+
+/* Categorías */
+.cefe-category-nav {
+  scrollbar-width: none;
+}
+
+.cefe-category-icon:not(.border-intenso) {
+  border-color: rgba(148, 163, 184, .25);
+  background: linear-gradient(145deg, #ffffff, #edf6ff);
+  box-shadow: 0 5px 15px rgba(15, 23, 42, .05);
+}
+
+.cefe-category-icon.border-intenso {
+  box-shadow: 0 6px 20px rgba(8, 65, 190, .25);
+}
+
+.cefe-category-icon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(34, 211, 238, .17);
+}
+
+/* Tarjetas de productos y juegos */
+.cefe-product-card {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(51, 65, 100, .8);
+  background: linear-gradient(155deg, #111b35 0%, #0a1226 65%, #101b36 100%);
+  box-shadow:
+    0 10px 28px rgba(2, 8, 23, .13),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.cefe-product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #ef4444,
+    #facc15,
+    #22c55e,
+    #22d3ee,
+    #8b5cf6
+  );
+  background-size: 200% auto;
+  animation: cefe-shine 7s linear infinite;
+}
+
+.cefe-product-card::after {
+  content: "✦";
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  right: 13px;
+  color: rgba(103, 232, 249, .75);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.cefe-product-card:hover {
+  border-color: rgba(103, 232, 249, .7);
+  transform: translateY(-4px);
+  box-shadow:
+    0 17px 38px rgba(2, 8, 23, .2),
+    0 0 24px rgba(34, 211, 238, .16);
+}
+
+.cefe-product-media {
+  background-image:
+    radial-gradient(ellipse at 50% 15%, rgba(34, 211, 238, .12), transparent 65%),
+    linear-gradient(145deg, #172443, #0b142b 70%, #142344);
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.cefe-product-media img {
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, .12));
+  transition: transform .45s ease, filter .45s ease;
+}
+
+.cefe-product-card:hover .cefe-product-media img {
+  filter: drop-shadow(0 8px 18px rgba(34, 211, 238, .17));
+}
+
+.cefe-product-tag {
+  background: rgba(34, 211, 238, .1);
+  color: #a5f3fc;
+  border: 1px solid rgba(103, 232, 249, .16);
+}
+
+/* Botones de compra */
+.cefe-buy-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(105deg, #173da7, #0879c7 55%, #08a6b9);
+  box-shadow: 0 5px 18px rgba(8, 145, 178, .2);
+}
+
+.cefe-buy-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%);
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, .2),
+    transparent
+  );
+  transition: transform .55s ease;
+}
+
+.cefe-buy-button:hover:not(:disabled) {
+  background: linear-gradient(105deg, #2052d0, #0891b2 55%, #10b981);
+  box-shadow: 0 7px 25px rgba(34, 211, 238, .28);
+  transform: translateY(-2px);
+}
+
+.cefe-buy-button:hover::before {
+  transform: translateX(110%);
+}
+
+/* Garantía */
+.cefe-warranty {
+  border-color: rgba(103, 232, 249, .25);
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(34, 211, 238, .2), transparent 35%),
+    linear-gradient(125deg, #07122e, #10275c 55%, #07506d);
+  box-shadow: 0 16px 40px rgba(8, 18, 55, .15);
+}
+
+.cefe-warranty h2 {
+  color: #ffffff;
+}
+
+.cefe-warranty p {
+  color: #cbd5e1;
+}
+
+.cefe-warranty a {
+  background: linear-gradient(105deg, #1745b8, #078dbb, #0b9d87);
+  box-shadow: 0 7px 22px rgba(34, 211, 238, .2);
+}
+
+.cefe-warranty a:hover {
+  box-shadow: 0 9px 28px rgba(34, 211, 238, .35);
+}
+
+/* Pie de página */
+.cefe-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #ef4444, #facc15, #22c55e, #22d3ee) 1;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(34, 211, 238, .16), transparent 40%),
+    linear-gradient(135deg, #05091f, #101b40 60%, #071d32);
+  box-shadow: 0 -12px 35px rgba(8, 18, 55, .07);
+}
+
+.cefe-footer a {
+  transition: color .2s ease;
+}
+
+.cefe-footer a:hover {
+  color: #67e8f9;
+}
+
+/* Animaciones accesibles */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .cefe-hero::after {
+    top: 12px;
+    right: 12px;
+    font-size: 14px;
+  }
+
+  .cefe-product-card {
+    border-radius: 17px;
+  }
+}
+
+/* Navegación horizontal de categorías */
 .categoria-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

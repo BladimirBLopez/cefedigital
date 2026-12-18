@@ -80,10 +80,10 @@ function Fila({ titulo, items, verTodos, Icono = FiGrid }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="mt-12">
+    <section className="cefe-section mt-12">
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
+          <span className="cefe-section-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
             <Icono className="h-5 w-5" />
           </span>
           <div className="min-w-0">
@@ -119,10 +119,10 @@ function FilaJuegos({ juegos }) {
   if (!juegos || juegos.length === 0) return null;
 
   return (
-    <section className="mt-12">
+    <section className="cefe-section mt-12">
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
+          <span className="cefe-section-icon flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-intenso">
             <FiZap className="h-5 w-5" />
           </span>
           <div>
@@ -295,12 +295,12 @@ export default async function Home({ searchParams }) {
         whatsapp={aj.whatsapp}
       />
 
-      <main className="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+      <main className="cefe-main mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8">
 
         {!catalogo && (
           <>
             {/* BANNER PRINCIPAL */}
-            <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#01075D] via-[#102B83] to-[#2455D6] px-6 py-9 text-white shadow-xl shadow-blue-950/10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+            <section className="cefe-hero relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#05091f] via-[#111d55] to-[#064e8a] px-6 py-9 text-white shadow-2xl sm:px-10 sm:py-12 lg:px-14 lg:py-14">
 
               <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
@@ -308,14 +308,14 @@ export default async function Home({ searchParams }) {
               <div className="relative z-10 grid items-center gap-8 sm:grid-cols-[1fr_220px] lg:grid-cols-[1fr_280px]">
 
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 backdrop-blur">
+                  <span className="cefe-holiday-pill inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 backdrop-blur">
                     <FiZap className="h-4 w-4" />
-                    Bienvenido a {aj.nombre_tienda}
+                    NAVIDAD GAMER · {aj.nombre_tienda}
                   </span>
 
                   <h1 className="mt-6 max-w-xl text-3xl font-black leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl">
                     Tu mundo digital,
-                    <span className="mt-1 block text-cyan-300">
+                    <span className="cefe-neon-text mt-1 block text-cyan-300">
                       en un solo lugar.
                     </span>
                   </h1>
@@ -329,7 +329,7 @@ export default async function Home({ searchParams }) {
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Link
                       href="/?todos=1"
-                      className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-[#01075D] shadow-lg transition hover:-translate-y-0.5 hover:bg-cyan-100"
+                      className="cefe-hero-primary inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-[#01075D] shadow-lg transition hover:-translate-y-0.5"
                     >
                       Explorar catálogo
                       <FiArrowRight />
@@ -337,7 +337,7 @@ export default async function Home({ searchParams }) {
 
                     <Link
                       href="/garantia"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15"
+                      className="cefe-hero-secondary inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition"
                     >
                       <FiShield />
                       Nuestra garantía
@@ -346,7 +346,7 @@ export default async function Home({ searchParams }) {
                 </div>
 
                 <div className="hidden items-center justify-center sm:flex">
-                  <div className="relative flex h-48 w-48 flex-col items-center justify-center rounded-[32px] border border-white/20 bg-white/10 shadow-2xl backdrop-blur-md lg:h-56 lg:w-56">
+                  <div className="cefe-hero-showcase relative flex h-48 w-48 flex-col items-center justify-center rounded-[32px] border border-white/20 bg-white/10 shadow-2xl backdrop-blur-md lg:h-56 lg:w-56">
                     <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-[#1745B8] shadow-xl lg:h-24 lg:w-24">
                       <FiShoppingBag className="h-11 w-11 lg:h-14 lg:w-14" />
                     </div>
@@ -365,7 +365,7 @@ export default async function Home({ searchParams }) {
             </section>
 
             {/* VENTAJAS */}
-            <section className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
+            <section className="cefe-feature-grid mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
               {[
                 [FiCreditCard, "Pago por QR", "Fácil y seguro"],
                 [FiClock, "Atención 24/7", "Estamos disponibles"],
@@ -373,9 +373,9 @@ export default async function Home({ searchParams }) {
               ].map(([Icono, titulo, detalle]) => (
                 <div
                   key={titulo}
-                  className="flex flex-col items-center justify-center rounded-2xl border border-neutral-100 bg-white px-2 py-4 text-center shadow-sm sm:flex-row sm:justify-start sm:gap-3 sm:px-5 sm:text-left"
+                  className="cefe-feature-card flex flex-col items-center justify-center rounded-2xl border border-neutral-100 bg-white px-2 py-4 text-center shadow-sm sm:flex-row sm:justify-start sm:gap-3 sm:px-5 sm:text-left"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-intenso">
+                  <span className="cefe-feature-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-intenso">
                     <Icono className="h-5 w-5" />
                   </span>
                   <span>
@@ -391,7 +391,7 @@ export default async function Home({ searchParams }) {
             </section>
 
             {/* COMO COMPRAR */}
-            <section className="mt-6 rounded-2xl border border-neutral-100 bg-slate-50 px-4 py-5 sm:px-7">
+            <section className="cefe-steps mt-6 rounded-2xl border border-neutral-100 bg-slate-50 px-4 py-5 sm:px-7">
               <div className="mb-4 text-center">
                 <h2 className="text-sm font-extrabold text-marino">
                   Comprar es muy sencillo
@@ -411,7 +411,7 @@ export default async function Home({ searchParams }) {
                     key={t}
                     className="flex flex-col items-center gap-2"
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-intenso text-sm font-black text-white shadow-sm">
+                    <span className="cefe-step-number flex h-9 w-9 items-center justify-center rounded-full bg-intenso text-sm font-black text-white shadow-sm">
                       {i + 1}
                     </span>
                     <span className="text-[11px] font-semibold text-marino sm:text-xs">
@@ -450,7 +450,7 @@ export default async function Home({ searchParams }) {
 
             <nav
               aria-label="Categorías"
-              className="categoria-scrollbar -mx-4 flex gap-3 overflow-x-auto overscroll-x-contain touch-pan-x px-4 pb-3 sm:mx-0 sm:px-0"
+              className="cefe-category-nav categoria-scrollbar -mx-4 flex gap-3 overflow-x-auto overscroll-x-contain touch-pan-x px-4 pb-3 sm:mx-0 sm:px-0"
             >
               {[{ categoria: null }, ...cats].map((c) => {
                 const activa = c.categoria
@@ -474,7 +474,7 @@ export default async function Home({ searchParams }) {
                   >
                     <span
                       className={
-                        "flex h-[66px] w-[66px] items-center justify-center rounded-2xl border transition-all duration-200 " +
+                        "cefe-category-icon flex h-[66px] w-[66px] items-center justify-center rounded-2xl border transition-all duration-200 " +
                         (activa
                           ? "border-intenso bg-intenso text-white shadow-lg shadow-blue-900/15"
                           : "border-neutral-200 bg-white text-intenso shadow-sm group-hover:border-blue-300 group-hover:bg-blue-50")
@@ -680,7 +680,7 @@ export default async function Home({ searchParams }) {
             ))}
 
             {/* GARANTIA */}
-            <section className="mt-14 overflow-hidden rounded-[28px] border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-7 text-center sm:p-10">
+            <section className="cefe-warranty mt-14 overflow-hidden rounded-[28px] border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-7 text-center sm:p-10">
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-intenso shadow-sm">
                 <FiCheckCircle className="h-8 w-8" />
               </span>
