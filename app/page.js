@@ -105,7 +105,7 @@ function Fila({ titulo, items, verTodos, Icono = FiGrid, subtitulo = "Explora pr
       </div>
 
       <div className="cefe-product-grid-v3">
-        {items.map((p) => (
+        {items.slice(0, 4).map((p) => (
           <TarjetaProducto key={p.slug} p={p} />
         ))}
       </div>
@@ -113,7 +113,7 @@ function Fila({ titulo, items, verTodos, Icono = FiGrid, subtitulo = "Explora pr
   );
 }
 
-function FilaJuegos({ juegos }) {
+function FilaJuegos({ juegos, compacto = false }) {
   if (!juegos || juegos.length === 0) return null;
 
   return (
@@ -141,9 +141,77 @@ function FilaJuegos({ juegos }) {
       </div>
 
       <div className="cefe-product-grid-v3">
-        {juegos.map((j) => (
+        {(compacto ? juegos.slice(0, 4) : juegos).map((j) => (
           <TarjetaJuego key={j.id} j={j} />
         ))}
+      </div>
+    </section>
+  );
+}
+
+
+function ColeccionesEditoriales({ cats }) {
+  const colecciones = cats.slice(0, 3);
+
+  if (!colecciones.length) return null;
+
+  const descripciones = {
+    "Streaming y TV": "Tu entretenimiento favorito en un solo lugar.",
+    "Música y audio": "Descubre herramientas para disfrutar de tu música.",
+    "Inteligencia Artificial": "Tecnología inteligente para crear y trabajar.",
+    "Licencias y productividad": "Herramientas digitales para tu día a día.",
+    "VPN y seguridad": "Protege tu experiencia en el mundo digital.",
+    "Diseño, foto y video": "Recursos para dar vida a tus ideas.",
+    "Educación y libros": "Aprende, estudia y amplía tus conocimientos.",
+    "Bienestar y fitness": "Soluciones digitales para tu bienestar."
+  };
+
+  return (
+    <section className="cefe-editorial-collections">
+      <div className="cefe-editorial-heading">
+        <div>
+          <p className="cefe-editorial-eyebrow">
+            EXPLORA CEFE DIGITAL
+          </p>
+          <h2>Un mundo digital para descubrir</h2>
+          <p>
+            Encuentra las herramientas y servicios que necesitas.
+          </p>
+        </div>
+      </div>
+
+      <div className="cefe-editorial-grid">
+        {colecciones.map((c, i) => {
+          const Icono = iconoCategoria(c.categoria);
+
+          return (
+            <Link
+              key={c.categoria}
+              href={`/?cat=${encodeURIComponent(c.categoria)}`}
+              className={`cefe-editorial-card cefe-editorial-card-${i + 1}`}
+            >
+              <div className="cefe-editorial-card-top">
+                <span className="cefe-editorial-label">
+                  COLECCIÓN DIGITAL
+                </span>
+                <span className="cefe-editorial-card-icon">
+                  <Icono />
+                </span>
+              </div>
+
+              <div className="cefe-editorial-card-content">
+                <h3>{c.categoria}</h3>
+                <p>
+                  {descripciones[c.categoria] ||
+                    "Explora nuestros productos y servicios digitales."}
+                </p>
+                <span className="cefe-editorial-card-link">
+                  Explorar colección <FiArrowRight />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -222,7 +290,7 @@ export default async function Home({ searchParams }) {
   } else {
     destacados = await traerProductos({
       soloDestacados: true,
-      limite: 8
+      limite: 4
     });
 
     const vistos = new Set(destacados.map((p) => p.slug));
@@ -231,7 +299,7 @@ export default async function Home({ searchParams }) {
 
     novedades = recientes
       .filter((p) => !vistos.has(p.slug))
-      .slice(0, 8);
+      .slice(0, 4);
 
     novedades.forEach((p) => vistos.add(p.slug));
 
@@ -244,7 +312,7 @@ export default async function Home({ searchParams }) {
       if (!g) continue;
 
       const arr = (porCat[g] ||= []);
-      if (arr.length < 8) arr.push(f);
+      if (arr.length < 4) arr.push(f);
     }
   }
 
@@ -566,6 +634,10 @@ export default async function Home({ searchParams }) {
           </section>
         )}
 
+        {!catalogo && cats.length > 0 && (
+          <ColeccionesEditoriales cats={cats} />
+        )}
+
         {/* CATALOGO */}
         {catalogo ? (
           <section className="mt-10">
@@ -719,10 +791,10 @@ export default async function Home({ searchParams }) {
           </section>
         ) : (
           <>
-            <FilaJuegos juegos={juegos} />
+            <FilaJuegos juegos={juegos} compacto />
 
             <Fila
-              titulo="Productos destacados"
+              titulo="Selección CEFE"
               subtitulo="Una selección de productos para descubrir lo mejor de la tienda."
               items={destacados}
               verTodos="/?todos=1"
@@ -730,14 +802,14 @@ export default async function Home({ searchParams }) {
             />
 
             <Fila
-              titulo="Novedades digitales"
+              titulo="Recién llegados"
               subtitulo="Conoce los últimos productos incorporados al catálogo."
               items={novedades}
               verTodos="/?todos=1"
               Icono={FiClock}
             />
 
-            {cats.map((c) => (
+            {cats.filter((c) => (porCat[c.categoria] || []).length > 0).slice(0, 3).map((c) => (
               <Fila
                 key={c.categoria}
                 titulo={c.categoria}
@@ -746,6 +818,27 @@ export default async function Home({ searchParams }) {
                 Icono={iconoCategoria(c.categoria)}
               />
             ))}
+
+            {whatsapp && (
+              <section className="cefe-help-banner">
+                <div>
+                  <p>ATENCIÓN PERSONALIZADA</p>
+                  <h2>¿No encuentras lo que buscas?</h2>
+                  <span>
+                    Te ayudamos a encontrar el producto digital adecuado.
+                  </span>
+                </div>
+                <a
+                  href={`https://wa.me/${whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FiMessageCircle />
+                  Consultar por WhatsApp
+                  <FiArrowRight />
+                </a>
+              </section>
+            )}
 
             {/* GARANTIA */}
             <section className="cefe-warranty mt-14 overflow-hidden rounded-[28px] border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-7 text-center sm:p-10">
