@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
-import { asegurarEsquema } from "@/lib/esquema";
 import { obtenerAjustes } from "@/lib/ajustes";
 import TiendaHeader from "@/components/TiendaHeader";
 import TiendaFooter from "@/components/TiendaFooter";
@@ -22,7 +21,6 @@ import { grupoDe } from "@/lib/categorias-tienda";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  await asegurarEsquema();
   const { slug } = await params;
 
   const [p] = await sql`
@@ -54,7 +52,6 @@ export default async function Producto({
   searchParams
 }) {
   const { slug } = await params;
-  await asegurarEsquema();
   const sp = await searchParams;
   const aj = await obtenerAjustes();
 

@@ -2746,3 +2746,17 @@ body:has(.cefe-public-page) .cefe-main-nav-link:hover {
 }
 
 /* ===== FIN CEFE MAIN NAV V1 ===== */
+
+/* ===== AJUSTE RENDIMIENTO MOVIL ===== */
+@media (max-width: 1023px) {
+  .cefe-christmas-snow,
+  .cefe-christmas-snow::after {
+    display: none;
+  }
+}
+
+.cefe-header.cefe-header.cefe-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* ===== FIN AJUSTE RENDIMIENTO MOVIL ===== */

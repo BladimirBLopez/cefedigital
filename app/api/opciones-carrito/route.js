@@ -1,5 +1,4 @@
 import { sql } from "@/lib/db";
-import { asegurarEsquema } from "@/lib/esquema";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +16,6 @@ export async function GET(request) {
   }
 
   try {
-    await asegurarEsquema();
 
     const [producto] = await sql`
       select id, slug, nombre, imagen_url, tipo, campo_cliente, proveedor, central_one_target_fields,

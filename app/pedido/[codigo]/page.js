@@ -7,7 +7,6 @@ import TiendaFooter from "@/components/TiendaFooter";
 import VaciarCarrito from "@/components/VaciarCarrito";
 import PagoPedido from "@/components/PagoPedido";
 import { FiMessageCircle } from "react-icons/fi";
-import { asegurarEsquema } from "@/lib/esquema";
 import { textoCaracteristicas } from "@/lib/caracteristicas-plan";
 import { textoDuracion } from "@/lib/duracion";
 import { obtenerComprasStreamZone } from "@/lib/comprar-streamzone";
@@ -27,7 +26,6 @@ const ESTADOS = {
 export default async function Pedido({ params, searchParams }) {
   const { codigo } = await params;
   const sp = await searchParams;
-  await asegurarEsquema();
   const aj = await obtenerAjustes();
 
   const [ped] = await sql`

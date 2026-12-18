@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { limpiarWhatsapp } from "@/lib/ajustes";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiSearch, FiHome, FiGrid, FiZap } from "react-icons/fi";
@@ -40,9 +41,13 @@ export default function TiendaHeader({ nombre, whatsapp }) {
             aria-label="Ir al inicio"
             className="cefe-brand order-1 flex shrink-0 items-center"
           >
-            <img
+            <Image
               src="/logo.png"
               alt={nombre}
+              width={420}
+              height={289}
+              priority
+              sizes="80px"
               className="h-[46px] w-auto object-contain sm:h-[54px]"
             />
           </Link>

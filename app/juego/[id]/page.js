@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
-import { asegurarEsquema } from "@/lib/esquema";
 import { obtenerAjustes } from "@/lib/ajustes";
 import TiendaHeader from "@/components/TiendaHeader";
 import TiendaFooter from "@/components/TiendaFooter";
@@ -10,7 +9,6 @@ import { optimizar } from "@/lib/imagen";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  await asegurarEsquema();
   const { id } = await params;
   const [f] = await sql`
     select max(central_one_family_name) as nombre
@@ -22,7 +20,6 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Juego({ params, searchParams }) {
-  await asegurarEsquema();
   const { id } = await params;
   const sp = await searchParams;
   const aj = await obtenerAjustes();

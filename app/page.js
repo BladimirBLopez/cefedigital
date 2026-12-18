@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { asegurarEsquema } from "@/lib/esquema";
 import { obtenerAjustes, limpiarWhatsapp } from "@/lib/ajustes";
 import TiendaHeader from "@/components/TiendaHeader";
 import TiendaFooter from "@/components/TiendaFooter";
@@ -218,7 +217,6 @@ function ColeccionesEditoriales({ cats }) {
 }
 
 export default async function Home({ searchParams }) {
-  await asegurarEsquema();
 
   const sp = await searchParams;
   const cat = sp?.cat ? String(sp.cat) : null;
