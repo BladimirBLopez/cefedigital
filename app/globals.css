@@ -2527,3 +2527,385 @@ body {
 }
 
 /* ===== FIN CEFE NAVIDAD 2026 ===== */
+
+/* ===== CEFE GAMER PREMIUM 2026 ===== */
+
+/* IDENTIDAD GENERAL */
+html:has(.cefe-main) {
+  background: #080d1c;
+  color-scheme: dark;
+}
+
+body:has(.cefe-main) {
+  color: #edf3ff;
+  background:
+    radial-gradient(
+      ellipse at 8% 8%,
+      rgba(36,91,255,.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 35%,
+      rgba(112,44,222,.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(0,194,220,.07),
+      transparent 42%
+    ),
+    linear-gradient(180deg,#080d1c,#0b1122 55%,#080d1a);
+}
+
+/* CONTENEDOR */
+body:has(.cefe-main) .cefe-main {
+  color: #edf3ff;
+  background: transparent;
+}
+
+/* HEADER */
+body:has(.cefe-main) .cefe-header {
+  background: rgba(8,13,28,.92);
+  border-bottom: 1px solid rgba(107,139,255,.20);
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+  backdrop-filter: blur(20px);
+}
+
+body:has(.cefe-main) .cefe-search {
+  color: #f4f7ff;
+  background: #111a2d;
+  border-color: #283653;
+}
+
+body:has(.cefe-main) .cefe-search::placeholder {
+  color: #8291ad;
+}
+
+body:has(.cefe-main) .cefe-search:focus {
+  background: #151f36;
+  border-color: #527aff;
+  box-shadow: 0 0 0 3px rgba(36,91,255,.17);
+}
+
+body:has(.cefe-main) .cefe-search-icon {
+  color: #8ba7ff;
+}
+
+/* HERO */
+body:has(.cefe-main) .cefe-hero-v3 {
+  border-color: rgba(102,139,255,.32);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.32),
+    0 0 45px rgba(36,91,255,.10);
+}
+
+/* BENEFICIOS */
+body:has(.cefe-main) .cefe-feature-card {
+  color: #edf3ff;
+  background: linear-gradient(145deg,#151f35,#10192c);
+  border: 1px solid #283653;
+  box-shadow: 0 8px 25px rgba(0,0,0,.19);
+}
+
+body:has(.cefe-main) .cefe-feature-card h3,
+body:has(.cefe-main) .cefe-feature-card strong {
+  color: #f2f6ff;
+}
+
+body:has(.cefe-main) .cefe-feature-card p {
+  color: #9eacc5;
+}
+
+body:has(.cefe-main) .cefe-feature-icon {
+  color: #9bdcff;
+  background: linear-gradient(145deg,#183a66,#29275b);
+  border: 1px solid rgba(91,148,255,.23);
+}
+
+/* PASOS DE COMPRA */
+body:has(.cefe-main) .cefe-steps {
+  color: #edf3ff;
+  background: linear-gradient(145deg,#141e33,#0e1729);
+  border: 1px solid #293751;
+  box-shadow: 0 10px 30px rgba(0,0,0,.20);
+}
+
+body:has(.cefe-main) .cefe-steps h2 {
+  color: #f3f6ff;
+}
+
+body:has(.cefe-main) .cefe-steps p,
+body:has(.cefe-main) .cefe-steps li {
+  color: #aab8d0;
+}
+
+body:has(.cefe-main) .cefe-step-number {
+  background: linear-gradient(135deg,#245bff,#7138d9);
+  box-shadow: 0 5px 20px rgba(55,91,255,.3);
+}
+
+/* CATEGORIAS */
+body:has(.cefe-main) .cefe-category-icon:not(.border-intenso) {
+  color: #86d9ff;
+  background: linear-gradient(145deg,#17243b,#10192b);
+  border: 1px solid #344766;
+  box-shadow: 0 7px 20px rgba(0,0,0,.20);
+}
+
+body:has(.cefe-main) .cefe-category-icon.border-intenso {
+  color: #fff;
+  background: linear-gradient(145deg,#245bff,#7138d9);
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(55,91,255,.28);
+}
+
+body:has(.cefe-main) .cefe-category-nav a > span:last-child {
+  color: #b9c7df;
+}
+
+body:has(.cefe-main) .cefe-category-icon:hover {
+  border-color: #638aff;
+  box-shadow: 0 0 24px rgba(36,91,255,.25);
+}
+
+/* TITULOS DE SECCIONES */
+body:has(.cefe-main) .cefe-section-title-v3 {
+  color: #f3f6ff;
+}
+
+body:has(.cefe-main) .cefe-section-subtitle-v3 {
+  color: #9aaac5;
+}
+
+body:has(.cefe-main) .cefe-section-eyebrow-v3 {
+  color: #65d9f5;
+}
+
+body:has(.cefe-main) .cefe-section-icon-v3 {
+  color: #9cddff;
+  background: linear-gradient(145deg,#173a68,#28245d);
+  border: 1px solid rgba(95,151,255,.22);
+}
+
+body:has(.cefe-main) .cefe-section-link-v3 {
+  color: #b8d7ff;
+  background: #151f35;
+  border-color: #354563;
+}
+
+body:has(.cefe-main) .cefe-section-link-v3:hover {
+  color: #fff;
+  background: linear-gradient(110deg,#245bff,#7040d9);
+  border-color: transparent;
+}
+
+/* TARJETAS DE PRODUCTOS */
+body:has(.cefe-main) .cefe-product-card-v3 {
+  color: #edf3ff;
+  background: linear-gradient(155deg,#19243a,#111a2d);
+  border: 1px solid #2b3a55;
+  box-shadow: 0 9px 28px rgba(0,0,0,.24);
+}
+
+body:has(.cefe-main) .cefe-product-card-v3:hover {
+  border-color: #5479e8;
+  box-shadow:
+    0 17px 38px rgba(0,0,0,.35),
+    0 0 25px rgba(36,91,255,.12);
+}
+
+body:has(.cefe-main) .cefe-product-media-v3 {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(56,111,255,.16),
+      transparent 62%
+    ),
+    linear-gradient(145deg,#121d32,#192640);
+  border-bottom: 1px solid #293a56;
+}
+
+body:has(.cefe-main) .cefe-product-media-badge {
+  color: #c7e7ff;
+  background: rgba(14,24,44,.91);
+  border: 1px solid rgba(105,159,255,.28);
+  box-shadow: 0 4px 14px rgba(0,0,0,.24);
+}
+
+body:has(.cefe-main) .cefe-product-category-v3 {
+  color: #9bcaff;
+  background: #1b3151;
+  border: 1px solid rgba(75,132,220,.20);
+}
+
+body:has(.cefe-main) .cefe-product-title-v3 {
+  color: #f0f4ff;
+}
+
+body:has(.cefe-main) .cefe-product-card-v3:hover .cefe-product-title-v3 {
+  color: #80dfff;
+}
+
+body:has(.cefe-main) .cefe-product-price-area-v3 {
+  border-color: #30415e;
+}
+
+body:has(.cefe-main) .cefe-product-price-v3 {
+  color: #f5f8ff;
+}
+
+body:has(.cefe-main) .cefe-product-price-consult-v3 {
+  color: #55dfb0;
+}
+
+body:has(.cefe-main) .cefe-product-from-v3 {
+  color: #96a9c6;
+}
+
+body:has(.cefe-main) .cefe-product-placeholder-v3 {
+  color: #a9b9d4;
+}
+
+/* BOTONES */
+body:has(.cefe-main) .cefe-product-card-v3 .cefe-buy-button {
+  color: #fff;
+  background: linear-gradient(110deg,#245bff,#5548e8 65%,#7138d9);
+  border: 1px solid rgba(151,174,255,.24);
+  box-shadow: 0 6px 18px rgba(36,91,255,.24);
+}
+
+body:has(.cefe-main) .cefe-product-card-v3 .cefe-buy-button:hover:not(:disabled) {
+  background: linear-gradient(110deg,#3971ff,#8052ec);
+  box-shadow: 0 8px 23px rgba(65,85,255,.35);
+}
+
+/* GAMING */
+body:has(.cefe-main) .cefe-game-card-v3 .cefe-product-media-v3 {
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(139,92,246,.28),transparent 68%),
+    linear-gradient(145deg,#17152f,#211d42 65%,#30245a);
+}
+
+body:has(.cefe-main) .cefe-game-card-v3 .cefe-product-category-v3 {
+  color: #d2b8ff;
+  background: #302451;
+  border-color: #514078;
+}
+
+body:has(.cefe-main) .cefe-game-card-v3 .cefe-product-media-badge {
+  color: #e0d2ff;
+  background: #292044;
+  border-color: #514078;
+}
+
+body:has(.cefe-main) .cefe-gaming-section-v3 .cefe-section-icon-v3 {
+  background: linear-gradient(145deg,#8750ed,#4932a8);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(123,76,225,.28);
+}
+
+body:has(.cefe-main) .cefe-game-packages-v3 {
+  color: #a8b5d0;
+}
+
+body:has(.cefe-main) .cefe-game-link-v3 {
+  color: #9cbdff;
+}
+
+/* COLECCIONES EDITORIALES */
+body:has(.cefe-main) .cefe-editorial-heading h2 {
+  color: #f3f6ff;
+}
+
+body:has(.cefe-main) .cefe-editorial-heading p:last-child {
+  color: #9eacc5;
+}
+
+body:has(.cefe-main) .cefe-editorial-eyebrow {
+  color: #65d9f5;
+}
+
+/* ATENCION PERSONALIZADA */
+body:has(.cefe-main) .cefe-help-banner {
+  color: #edf3ff;
+  background:
+    radial-gradient(circle at 90% 0%,rgba(86,75,220,.20),transparent 40%),
+    linear-gradient(120deg,#172640,#111b30);
+  border: 1px solid #34496b;
+  box-shadow: 0 12px 30px rgba(0,0,0,.20);
+}
+
+body:has(.cefe-main) .cefe-help-banner h2 {
+  color: #f3f6ff;
+}
+
+body:has(.cefe-main) .cefe-help-banner > div > span {
+  color: #a8b7d1;
+}
+
+body:has(.cefe-main) .cefe-help-banner > div > p {
+  color: #70d9f2;
+}
+
+/* GARANTIA */
+body:has(.cefe-main) .cefe-warranty {
+  color: #edf3ff;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(46,91,255,.19),transparent 55%),
+    linear-gradient(145deg,#17243b,#10192c);
+  border-color: #34496b;
+}
+
+body:has(.cefe-main) .cefe-warranty h2,
+body:has(.cefe-main) .cefe-warranty h3 {
+  color: #f4f7ff;
+}
+
+body:has(.cefe-main) .cefe-warranty p,
+body:has(.cefe-main) .cefe-warranty span {
+  color: #b3c2da;
+}
+
+/* FOOTER */
+body:has(.cefe-main) .cefe-footer-v3 {
+  border-top-color: rgba(104,139,255,.25);
+}
+
+/* NAVIDAD DISCRETA */
+body:has(.cefe-main) .cefe-holiday-strip {
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.23),
+    0 0 22px rgba(37,91,255,.08);
+}
+
+body:has(.cefe-main) ::selection {
+  color: #fff;
+  background: #365de9;
+}
+
+/* RESPONSIVE */
+@media(max-width:640px) {
+  body:has(.cefe-main) .cefe-main {
+    padding-top: 20px;
+  }
+
+  body:has(.cefe-main) .cefe-product-card-v3 {
+    border-radius: 17px;
+  }
+
+  body:has(.cefe-main) .cefe-feature-card {
+    border-radius: 15px;
+  }
+}
+
+/* ACCESIBILIDAD */
+@media(prefers-reduced-motion:reduce) {
+  body:has(.cefe-main) *,
+  body:has(.cefe-main) *::before,
+  body:has(.cefe-main) *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ===== FIN CEFE GAMER PREMIUM 2026 ===== */
