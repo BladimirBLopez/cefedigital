@@ -1,0 +1,55 @@
+REGLAS ENTERAS ELIMINABLES: 16
+  L74    [(antes)] - .cefe-feature-card:hover  (pisada por L435)
+  L86    [(antes)] - .cefe-steps  (pisada por L1349)
+  L92    [(antes)] - .cefe-step-number  (pisada por L469)
+  L102   [(antes)] - .cefe-category-icon:not(.border-intenso)  (pisada por L1386)
+  L108   [(antes)] - .cefe-category-icon.border-intenso  (pisada por L1392)
+  L113   [(antes)] - .cefe-category-icon:hover  (pisada por L512)
+  L222   [CEFE HEADER Y HERO PREMIUM] - .cefe-header  (pisada por L1242, identica)
+  L420   [ESTRUCTURA GENERAL PREMIUM] - .cefe-feature-grid  (pisada por L1327)
+  L479   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-nav  (pisada por L1368, identica)
+  L485   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-nav > a  (pisada por L1374)
+  L517   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-nav a > span:last-child  (pisada por L1396, identica)
+  L608   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3:hover  (pisada por L1453, identica)
+  L663   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3:hover .cefe-product-image-v3  (pisada por L1485)
+  L719   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3:hover .cefe-product-title-v3  (pisada por L1514)
+  L772   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3 .cefe-buy-button:hover:not(:disabled)  (pisada por L1547)
+  L854   [CEFE BLOQUE 7 PREMIUM] - .cefe-showcase-section-v3  (pisada por L1404)
+
+REGLAS CON PROPIEDADES MUERTAS: 36
+  L29    [(antes)] - .cefe-main  -> borrar: background
+  L36    [(antes)] - .cefe-header  -> borrar: background, border-bottom, box-shadow
+  L55    [(antes)] - .cefe-holiday-pill  -> borrar: background
+  L62    [(antes)] - .cefe-feature-card  -> borrar: border-color, box-shadow, position, transition
+  L80    [(antes)] - .cefe-feature-icon, .cefe-section-icon  -> borrar: background
+  L263   [CEFE HEADER Y HERO PREMIUM] - .cefe-hero-v3  -> borrar: background, border-radius, box-shadow
+  L302   [CEFE HEADER Y HERO PREMIUM] - .cefe-hero-v3-highlight  -> borrar: -webkit-background-clip, background, background-clip
+  L332   [CEFE HEADER Y HERO PREMIUM] - .cefe-hero-v3-window  -> borrar: box-shadow
+  L412   [ESTRUCTURA GENERAL PREMIUM] - .cefe-main  -> borrar: padding-bottom, padding-top
+  L424   [ESTRUCTURA GENERAL PREMIUM] - .cefe-feature-card  -> borrar: border-radius, box-shadow, min-height
+  L441   [ESTRUCTURA GENERAL PREMIUM] - .cefe-feature-icon, .cefe-section-icon  -> borrar: background, border-radius, color
+  L449   [ESTRUCTURA GENERAL PREMIUM] - .cefe-steps  -> borrar: background, border-radius
+  L459   [ESTRUCTURA GENERAL PREMIUM] - .cefe-steps h2  -> borrar: font-size
+  L469   [ESTRUCTURA GENERAL PREMIUM] - .cefe-step-number  -> borrar: height, width
+  L491   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-icon  -> borrar: border-radius, height, width
+  L498   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-icon:not(.border-intenso)  -> borrar: background, box-shadow
+  L505   [ESTRUCTURA GENERAL PREMIUM] - .cefe-category-icon.border-intenso  -> borrar: background
+  L595   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3  -> borrar: background, border, border-radius, box-shadow, transition
+  L616   [TARJETAS COMERCIALES PREMI] - .cefe-product-media-v3  -> borrar: aspect-ratio, background, border-bottom
+  L638   [TARJETAS COMERCIALES PREMI] - .cefe-product-media-badge  -> borrar: background, border-radius, color, font-size, left, letter-spacing, padding, top
+  L653   [TARJETAS COMERCIALES PREMI] - .cefe-product-image-v3  -> borrar: object-fit, padding, transition
+  L680   [TARJETAS COMERCIALES PREMI] - .cefe-product-info-v3  -> borrar: padding
+  L688   [TARJETAS COMERCIALES PREMI] - .cefe-product-category-v3  -> borrar: background, border-radius, color, font-size, font-weight, letter-spacing, max-width, padding
+  L705   [TARJETAS COMERCIALES PREMI] - .cefe-product-title-v3  -> borrar: color, font-size, font-weight, line-height, margin-top, min-height
+  L725   [TARJETAS COMERCIALES PREMI] - .cefe-product-price-area-v3  -> borrar: gap, margin-top, padding-top
+  L746   [TARJETAS COMERCIALES PREMI] - .cefe-product-price-v3  -> borrar: color, font-size, font-weight, letter-spacing
+  L755   [TARJETAS COMERCIALES PREMI] - .cefe-product-price-consult-v3  -> borrar: color, font-size
+  L763   [TARJETAS COMERCIALES PREMI] - .cefe-product-card-v3 .cefe-buy-button  -> borrar: background, border-radius, box-shadow, font-size, min-height
+  L785   [TARJETAS COMERCIALES PREMI] - .cefe-game-packages-v3  -> borrar: color, font-size
+  L795   [TARJETAS COMERCIALES PREMI] - .cefe-game-link-v3  -> borrar: color, font-weight
+  L858   [CEFE BLOQUE 7 PREMIUM] - .cefe-section-heading-v3  -> borrar: margin-bottom
+  L873   [CEFE BLOQUE 7 PREMIUM] - .cefe-section-icon-v3  -> borrar: border-radius, height, width
+  L903   [CEFE BLOQUE 7 PREMIUM] - .cefe-section-title-v3  -> borrar: color, font-size, font-weight, letter-spacing
+  L911   [CEFE BLOQUE 7 PREMIUM] - .cefe-section-subtitle-v3  -> borrar: color, font-size
+  L918   [CEFE BLOQUE 7 PREMIUM] - .cefe-section-link-v3  -> borrar: border-radius, min-height
+  L945   [CEFE BLOQUE 7 PREMIUM] - .cefe-product-grid-v3  -> borrar: gap
