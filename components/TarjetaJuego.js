@@ -13,7 +13,7 @@ export default function TarjetaJuego({ j }) {
       aria-label={`Ver paquetes de ${j.nombre}`}
       className="cefe-product-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1"
     >
-      <div className="cefe-product-media flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <div className="cefe-product-media flex aspect-square w-full items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
         {j.imagen ? (
           <img
             src={optimizar(j.imagen, 480)}
@@ -36,7 +36,7 @@ export default function TarjetaJuego({ j }) {
             : "Recarga de juego"}
         </span>
 
-        <p className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-slate-100 transition-colors group-hover:text-cyan-200">
+        <p className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-slate-900 transition-colors group-hover:text-blue-700">
           {j.nombre}
         </p>
 
@@ -45,13 +45,13 @@ export default function TarjetaJuego({ j }) {
             {n} {n === 1 ? "paquete disponible" : "paquetes disponibles"}
           </p>
 
-          <p className="mt-1 whitespace-nowrap text-xl font-black tracking-tight text-white">
+          <p className="mt-1 whitespace-nowrap text-xl font-black tracking-tight text-slate-900">
             {tienePrecio
               ? `Desde Bs ${precio.toFixed(2)}`
               : "Consultar precio"}
           </p>
 
-          <p className="mt-2.5 text-xs font-bold text-cyan-300 transition-colors group-hover:text-white">
+          <p className="mt-2.5 text-xs font-bold text-blue-700 transition-colors group-hover:text-blue-900">
             Ver paquetes →
           </p>
         </div>

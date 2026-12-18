@@ -19,7 +19,7 @@ export default function TarjetaProducto({ p }) {
       <Link
         href={`/producto/${p.slug}`}
         aria-label={`Ver ${nombre}`}
-        className="cefe-product-media block aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50"
+        className="cefe-product-media block aspect-square w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50"
       >
         {p.imagen_url ? (
           <img
@@ -43,7 +43,7 @@ export default function TarjetaProducto({ p }) {
 
         <Link
           href={`/producto/${p.slug}`}
-          className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-slate-100 transition-colors group-hover:text-cyan-200"
+          className="line-clamp-2 min-h-[36px] text-sm font-bold leading-5 text-slate-900 transition-colors group-hover:text-blue-700"
         >
           {nombre}
         </Link>
@@ -57,11 +57,11 @@ export default function TarjetaProducto({ p }) {
             )}
 
             {tienePrecio ? (
-              <p className="whitespace-nowrap text-xl font-black tracking-tight text-white">
+              <p className="whitespace-nowrap text-xl font-black tracking-tight text-slate-900">
                 Bs {precio.toFixed(2)}
               </p>
             ) : (
-              <p className="text-sm font-bold text-emerald-300">
+              <p className="text-sm font-bold text-emerald-700">
                 Consultar precio
               </p>
             )}

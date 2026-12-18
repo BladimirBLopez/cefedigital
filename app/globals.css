@@ -2,95 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --cefe-ink: #101a35;
+  --cefe-blue: #1949c9;
+  --cefe-cyan: #08a9c8;
+  --cefe-border: #e8edf4;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 10% 5%, rgba(34, 211, 238, .09), transparent 28%),
-    radial-gradient(ellipse at 90% 30%, rgba(239, 68, 68, .045), transparent 25%),
-    radial-gradient(ellipse at 70% 85%, rgba(34, 197, 94, .045), transparent 25%),
-    #f4f7ff;
-  color: #08122e;
+  margin: 0;
+  background: #ffffff;
+  color: var(--cefe-ink);
   overflow-x: hidden;
 }
 
-/* Nieve navideña sutil */
+/* Sin fondos animados globales */
 body::before {
-  content: "";
-  position: fixed;
-  inset: -100% 0 0;
-  z-index: 35;
-  pointer-events: none;
-  opacity: .13;
-  background-image:
-    radial-gradient(2px 2px at 40px 60px, #38bdf8 99%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 120px 150px, #ffffff 99%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 200px 80px, #facc15 99%, transparent 100%);
-  background-size: 260px 260px, 320px 320px, 380px 380px;
-  animation: cefe-snow 30s linear infinite;
-}
-
-@keyframes cefe-snow {
-  from { transform: translateY(-5%); }
-  to { transform: translateY(45%); }
-}
-
-@keyframes cefe-glow {
-  0%, 100% { opacity: .65; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.06); }
-}
-
-@keyframes cefe-shine {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  content: none;
 }
 
 .cefe-main {
   position: relative;
   z-index: 1;
+  background: #ffffff;
 }
 
-/* Encabezado */
+/* HEADER */
 .cefe-header {
   z-index: 50;
-  background: rgba(255, 255, 255, .94);
-  border-bottom: 1px solid rgba(8, 145, 178, .18);
-  box-shadow: 0 8px 28px rgba(6, 18, 54, .07);
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #e9edf4;
+  box-shadow: 0 3px 16px rgba(15,23,42,.035);
 }
 
 .cefe-search {
-  background: #f7faff;
-  transition: .25s ease;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  transition: .2s ease;
 }
 
 .cefe-search:focus {
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, .13);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
 }
 
 .cefe-whatsapp {
-  box-shadow: 0 4px 16px rgba(16, 185, 129, .2);
-  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 3px 12px rgba(16,185,129,.13);
+  transition: transform .2s ease;
 }
 
 .cefe-whatsapp:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 22px rgba(16, 185, 129, .3);
+  transform: translateY(-1px);
 }
 
-/* Banner gamer navideño */
+/* HERO GAMER NAVIDEÑO */
 .cefe-hero {
   isolation: isolate;
-  border: 1px solid rgba(103, 232, 249, .3);
+  border: 1px solid rgba(96,165,250,.25);
+
   background-image:
-    radial-gradient(ellipse at 85% 15%, rgba(34, 211, 238, .26), transparent 32%),
-    radial-gradient(ellipse at 5% 95%, rgba(239, 68, 68, .16), transparent 30%),
-    radial-gradient(ellipse at 70% 100%, rgba(34, 197, 94, .15), transparent 35%),
-    linear-gradient(125deg, #05091f 0%, #111d55 48%, #064e8a 100%);
-  box-shadow:
-    0 22px 55px rgba(8, 18, 55, .2),
-    0 0 30px rgba(34, 211, 238, .09);
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(34,211,238,.19),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 5% 100%,
+      rgba(124,58,237,.14),
+      transparent 35%
+    ),
+    linear-gradient(
+      118deg,
+      #07142f 0%,
+      #102c63 56%,
+      #075b8c 100%
+    );
+
+  box-shadow: 0 18px 44px rgba(15,23,42,.12);
 }
 
 .cefe-hero::before {
@@ -99,271 +92,252 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: .25;
+  opacity: .09;
+
   background-image:
-    radial-gradient(2px 2px at 40px 60px, #ffffff 99%, transparent 100%),
-    radial-gradient(2px 2px at 140px 110px, #67e8f9 99%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 220px 40px, #facc15 99%, transparent 100%);
-  background-size: 260px 180px, 310px 220px, 370px 240px;
-  animation: cefe-snow 22s linear infinite;
+    linear-gradient(
+      rgba(255,255,255,.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.12) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
 }
 
 .cefe-hero::after {
-  content: "✦  ❄  ✧";
-  position: absolute;
-  top: 18px;
-  right: 24px;
-  z-index: 1;
-  color: rgba(255, 255, 255, .58);
-  font-size: 19px;
-  letter-spacing: .5rem;
-  pointer-events: none;
-  animation: cefe-glow 4s ease-in-out infinite;
+  content: none;
 }
 
 .cefe-holiday-pill {
-  border-color: rgba(255, 255, 255, .3);
-  background: linear-gradient(
-    100deg,
-    rgba(239, 68, 68, .2),
-    rgba(34, 197, 94, .17),
-    rgba(34, 211, 238, .18)
-  );
-  box-shadow: 0 0 20px rgba(34, 211, 238, .1);
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  box-shadow: none;
 }
 
 .cefe-neon-text {
-  background: linear-gradient(90deg, #67e8f9, #a5f3fc, #86efac, #67e8f9);
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
+  background: linear-gradient(
+    90deg,
+    #7dd3fc,
+    #67e8f9,
+    #a7f3d0
+  );
   background-clip: text;
-  animation: cefe-shine 6s linear infinite;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: none;
 }
 
 .cefe-hero-primary {
-  box-shadow: 0 7px 25px rgba(34, 211, 238, .2);
+  box-shadow: 0 7px 22px rgba(0,0,0,.16);
 }
 
 .cefe-hero-primary:hover {
-  box-shadow: 0 10px 32px rgba(34, 211, 238, .4);
-  background: #ecfeff;
+  background: #eff6ff;
+  box-shadow: 0 9px 25px rgba(0,0,0,.2);
 }
 
 .cefe-hero-secondary:hover {
-  border-color: rgba(103, 232, 249, .8);
-  background: rgba(34, 211, 238, .13);
-  box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+  border-color: rgba(103,232,249,.6);
+  background: rgba(255,255,255,.12);
 }
 
 .cefe-hero-showcase {
   box-shadow:
-    0 0 35px rgba(34, 211, 238, .13),
-    inset 0 0 25px rgba(255, 255, 255, .06);
+    inset 0 0 22px rgba(255,255,255,.06),
+    0 12px 30px rgba(0,0,0,.12);
 }
 
-/* Ventajas */
+/* VENTAJAS */
 .cefe-feature-card {
   position: relative;
   overflow: hidden;
-  border-color: rgba(148, 163, 184, .2);
-  box-shadow: 0 7px 22px rgba(15, 23, 42, .045);
-  transition: transform .25s ease, box-shadow .25s ease;
+  border-color: #e9edf4;
+  box-shadow: 0 3px 14px rgba(15,23,42,.035);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .cefe-feature-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #ef4444, #facc15, #22c55e, #22d3ee);
+  content: none;
 }
 
 .cefe-feature-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(8, 47, 73, .09);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15,23,42,.07);
 }
 
 .cefe-feature-icon,
 .cefe-section-icon {
-  background: linear-gradient(145deg, #e0f7ff, #edf2ff);
-  box-shadow: 0 4px 14px rgba(8, 145, 178, .1);
+  background: #eff5ff;
+  box-shadow: none;
 }
 
-/* Pasos */
+/* PASOS DE COMPRA */
 .cefe-steps {
-  background:
-    radial-gradient(ellipse at 0% 100%, rgba(34, 211, 238, .1), transparent 40%),
-    linear-gradient(135deg, #ffffff, #edf4ff);
-  border-color: rgba(56, 189, 248, .18);
-  box-shadow: 0 9px 25px rgba(15, 23, 42, .035);
+  background: #f8fafc;
+  border-color: #e9edf4;
+  box-shadow: none;
 }
 
 .cefe-step-number {
-  background: linear-gradient(145deg, #173fbd, #08a8d0);
-  box-shadow: 0 5px 16px rgba(8, 145, 178, .25);
+  background: linear-gradient(145deg,#1949c9,#087fae);
+  box-shadow: 0 3px 10px rgba(25,73,201,.17);
 }
 
-/* Categorías */
+/* CATEGORÍAS */
 .cefe-category-nav {
   scrollbar-width: none;
 }
 
 .cefe-category-icon:not(.border-intenso) {
-  border-color: rgba(148, 163, 184, .25);
-  background: linear-gradient(145deg, #ffffff, #edf6ff);
-  box-shadow: 0 5px 15px rgba(15, 23, 42, .05);
+  background: #ffffff;
+  border-color: #e5eaf2;
+  box-shadow: 0 2px 8px rgba(15,23,42,.035);
 }
 
 .cefe-category-icon.border-intenso {
-  box-shadow: 0 6px 20px rgba(8, 65, 190, .25);
+  background: #1949c9;
+  box-shadow: 0 4px 12px rgba(25,73,201,.19);
 }
 
 .cefe-category-icon:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(34, 211, 238, .17);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(25,73,201,.10);
 }
 
-/* Tarjetas de productos y juegos */
+/* TARJETAS DE PRODUCTOS Y JUEGOS */
 .cefe-product-card {
   position: relative;
   isolation: isolate;
-  border-color: rgba(51, 65, 100, .8);
-  background: linear-gradient(155deg, #111b35 0%, #0a1226 65%, #101b36 100%);
-  box-shadow:
-    0 10px 28px rgba(2, 8, 23, .13),
-    inset 0 1px 0 rgba(255, 255, 255, .05);
+  border: 1px solid #e6ebf2;
+  background: #ffffff;
+  color: #101a35;
+
+  box-shadow: 0 2px 10px rgba(15,23,42,.045);
+
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
 }
 
-.cefe-product-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 4;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    #ef4444,
-    #facc15,
-    #22c55e,
-    #22d3ee,
-    #8b5cf6
-  );
-  background-size: 200% auto;
-  animation: cefe-shine 7s linear infinite;
-}
-
+.cefe-product-card::before,
 .cefe-product-card::after {
-  content: "✦";
-  position: absolute;
-  z-index: 4;
-  top: 9px;
-  right: 13px;
-  color: rgba(103, 232, 249, .75);
-  font-size: 15px;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .cefe-product-card:hover {
-  border-color: rgba(103, 232, 249, .7);
-  transform: translateY(-4px);
-  box-shadow:
-    0 17px 38px rgba(2, 8, 23, .2),
-    0 0 24px rgba(34, 211, 238, .16);
+  border-color: #b9cdfa;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15,23,42,.085);
 }
 
+/* Área de imágenes */
 .cefe-product-media {
-  background-image:
-    radial-gradient(ellipse at 50% 15%, rgba(34, 211, 238, .12), transparent 65%),
-    linear-gradient(145deg, #172443, #0b142b 70%, #142344);
-  border-bottom: 1px solid rgba(148, 163, 184, .12);
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f5f8fd
+  );
+
+  border-bottom: 1px solid #edf0f5;
 }
 
 .cefe-product-media img {
-  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, .12));
-  transition: transform .45s ease, filter .45s ease;
+  filter: none;
+  transition: transform .35s ease;
 }
 
 .cefe-product-card:hover .cefe-product-media img {
-  filter: drop-shadow(0 8px 18px rgba(34, 211, 238, .17));
+  transform: scale(1.04);
 }
 
+/* Imagen alternativa cuando no existe imagen del juego */
+.cefe-product-media > span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #3155a6;
+  font-size: 42px;
+  font-weight: 900;
+  background: #f3f6fc;
+}
+
+/* Etiquetas */
 .cefe-product-tag {
-  background: rgba(34, 211, 238, .1);
-  color: #a5f3fc;
-  border: 1px solid rgba(103, 232, 249, .16);
+  background: #eff5ff;
+  color: #2450ae;
+  border: 1px solid #e2ebfc;
 }
 
-/* Botones de compra */
+/* BOTONES */
 .cefe-buy-button {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(105deg, #173da7, #0879c7 55%, #08a6b9);
-  box-shadow: 0 5px 18px rgba(8, 145, 178, .2);
+
+  background: linear-gradient(
+    120deg,
+    #173da7,
+    #2056c7
+  );
+
+  box-shadow: 0 3px 10px rgba(25,73,201,.15);
+  transition: .2s ease;
 }
 
 .cefe-buy-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-110%);
-  background: linear-gradient(
-    100deg,
-    transparent,
-    rgba(255, 255, 255, .2),
-    transparent
-  );
-  transition: transform .55s ease;
+  content: none;
 }
 
 .cefe-buy-button:hover:not(:disabled) {
-  background: linear-gradient(105deg, #2052d0, #0891b2 55%, #10b981);
-  box-shadow: 0 7px 25px rgba(34, 211, 238, .28);
-  transform: translateY(-2px);
+  background: linear-gradient(
+    120deg,
+    #102f8e,
+    #1749bb
+  );
+
+  box-shadow: 0 6px 15px rgba(25,73,201,.22);
+  transform: translateY(-1px);
 }
 
-.cefe-buy-button:hover::before {
-  transform: translateX(110%);
-}
-
-/* Garantía */
+/* GARANTÍA */
 .cefe-warranty {
-  border-color: rgba(103, 232, 249, .25);
-  background:
-    radial-gradient(ellipse at 90% 10%, rgba(34, 211, 238, .2), transparent 35%),
-    linear-gradient(125deg, #07122e, #10275c 55%, #07506d);
-  box-shadow: 0 16px 40px rgba(8, 18, 55, .15);
+  background: #f3f7ff;
+  border-color: #e0e9fb;
+  box-shadow: none;
 }
 
 .cefe-warranty h2 {
-  color: #ffffff;
+  color: #101a35;
 }
 
 .cefe-warranty p {
-  color: #cbd5e1;
+  color: #64748b;
 }
 
 .cefe-warranty a {
-  background: linear-gradient(105deg, #1745b8, #078dbb, #0b9d87);
-  box-shadow: 0 7px 22px rgba(34, 211, 238, .2);
+  background: #1949c9;
+  box-shadow: 0 4px 12px rgba(25,73,201,.15);
 }
 
 .cefe-warranty a:hover {
-  box-shadow: 0 9px 28px rgba(34, 211, 238, .35);
+  background: #123aab;
+  box-shadow: 0 6px 16px rgba(25,73,201,.2);
 }
 
-/* Pie de página */
+/* FOOTER */
 .cefe-footer {
   position: relative;
   overflow: hidden;
-  border-top: 2px solid transparent;
-  border-image: linear-gradient(90deg, #ef4444, #facc15, #22c55e, #22d3ee) 1;
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(34, 211, 238, .16), transparent 40%),
-    linear-gradient(135deg, #05091f, #101b40 60%, #071d32);
-  box-shadow: 0 -12px 35px rgba(8, 18, 55, .07);
+  border-top: 3px solid #1949c9;
+  background: #0c1732;
+  box-shadow: none;
 }
 
 .cefe-footer a {
@@ -374,7 +348,20 @@ body::before {
   color: #67e8f9;
 }
 
-/* Animaciones accesibles */
+/* BARRA DE CATEGORÍAS */
+.categoria-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categoria-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -387,26 +374,11 @@ body::before {
 }
 
 @media (max-width: 640px) {
-  .cefe-hero::after {
-    top: 12px;
-    right: 12px;
-    font-size: 14px;
+  .cefe-hero {
+    border-radius: 22px;
   }
 
   .cefe-product-card {
-    border-radius: 17px;
+    border-radius: 16px;
   }
-}
-
-/* Navegación horizontal de categorías */
-.categoria-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.categoria-scrollbar::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
 }
