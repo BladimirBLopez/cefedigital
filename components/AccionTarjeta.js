@@ -94,8 +94,6 @@ export default function AccionTarjeta({ p }) {
   async function agregar() {
     if (cargando) return;
 
-    // Productos con planes: elegir las opciones
-    // en la página de detalle.
     if (p.con_planes) {
       irAlDetalle();
       return;
@@ -131,13 +129,11 @@ export default function AccionTarjeta({ p }) {
 
       const pideDatosCo = producto.pide_datos_co === true;
 
-      // Si requiere configuración, abrir detalle.
       if (info.planes.length > 0 || necesitaDato || pideDatosCo) {
         irAlDetalle();
         return;
       }
 
-      // Productos simples: agregar directamente.
       agregarSimple(producto);
 
     } catch (error) {
@@ -164,29 +160,21 @@ export default function AccionTarjeta({ p }) {
           ? "Elegir plan"
           : "Agregar al carrito"
       }
-      className="
-        flex h-10 w-full shrink-0 gap-1.5 text-xs font-bold
-        items-center justify-center
-        rounded-xl border border-white/25
-        bg-white/10 text-white
-        transition hover:border-cian
-        hover:bg-intenso
-        disabled:opacity-50
-      "
+      className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-marino px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-intenso hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-intenso focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
     >
       {cargando ? (
-        <span
-          className="
-            h-5 w-5 animate-spin rounded-full
-            border-2 border-white/30
-            border-t-white
-          "
-        />
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
       ) : (
         <>
-            <FiShoppingCart className="h-4 w-4" />
-            <span>{p.con_planes ? "Elegir plan" : p.tipo === "recarga" && p.campo_cliente ? "Elegir" : "Agregar"}</span>
-          </>
+          <FiShoppingCart className="h-4 w-4" />
+          <span>
+            {p.con_planes
+              ? "Elegir plan"
+              : p.tipo === "recarga" && p.campo_cliente
+                ? "Elegir"
+                : "Agregar al carrito"}
+          </span>
+        </>
       )}
     </button>
   );
