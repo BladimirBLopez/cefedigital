@@ -172,7 +172,7 @@ export default async function Producto({
         whatsapp={aj.whatsapp}
       />
 
-      <main className="mx-auto max-w-6xl px-4 pb-36 pt-5 sm:px-6 sm:pt-7">
+      <main className="cefe-public-page cefe-page-producto mx-auto max-w-6xl px-4 pb-36 pt-5 sm:px-6 sm:pt-7">
         <nav aria-label="Navegación">
           <Link
             href="/"
@@ -442,7 +442,7 @@ export default async function Producto({
       />
 
       {/* Botón fijo de compra */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white/95 shadow-[0_-8px_30px_rgba(0,0,0,0.07)] backdrop-blur">
+      <div className="cefe-product-sticky-bar fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white/95 shadow-[0_-8px_30px_rgba(0,0,0,0.07)] backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
           {cuentaSinPlan ? (
             <div className="rounded-xl bg-neutral-200 px-4 py-3.5 text-center text-sm font-bold text-neutral-500">

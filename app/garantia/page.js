@@ -13,7 +13,7 @@ export default async function Garantia() {
   return (
     <>
       <TiendaHeader nombre={aj.nombre_tienda} whatsapp={aj.whatsapp} />
-      <main className="mx-auto max-w-3xl px-4 py-6 space-y-4">
+      <main className="cefe-public-page cefe-page-garantia mx-auto max-w-3xl px-4 py-6 space-y-4">
         <h1 className="text-2xl font-bold">Garantía y términos</h1>
 
         <section className={bloque}>

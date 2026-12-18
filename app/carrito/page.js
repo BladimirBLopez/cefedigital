@@ -12,7 +12,7 @@ export default async function Carrito({ searchParams }) {
   return (
     <>
       <TiendaHeader nombre={aj.nombre_tienda} whatsapp={aj.whatsapp} />
-      <main className="mx-auto max-w-3xl px-4 py-6">
+      <main className="cefe-public-page cefe-page-carrito mx-auto max-w-3xl px-4 py-6">
         <h1 className="text-2xl font-bold">Tu carrito</h1>
         <CarritoCliente error={sp?.error ? String(sp.error) : null} />
       </main>

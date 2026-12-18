@@ -69,7 +69,7 @@ export default async function Juego({ params, searchParams }) {
     <>
       <TiendaHeader nombre={aj.nombre_tienda} whatsapp={aj.whatsapp} />
 
-      <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:pt-7">
+      <main className="cefe-public-page cefe-page-juego mx-auto max-w-3xl px-4 pb-12 pt-5 sm:pt-7">
         <Link href="/" className="text-xs font-bold text-intenso hover:underline">
           ← Inicio
         </Link>

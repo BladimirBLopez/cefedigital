@@ -100,7 +100,7 @@ export default async function Pedido({ params, searchParams }) {
     <>
       <TiendaHeader nombre={aj.nombre_tienda} whatsapp={aj.whatsapp} />
 
-      <main data-pedido="v2" className="mx-auto max-w-3xl px-4 py-6 space-y-4">
+      <main data-pedido="v2" className="cefe-public-page cefe-page-pedido mx-auto max-w-3xl px-4 py-6 space-y-4">
         {sp?.nuevo && <VaciarCarrito />}
 
         <div className="rounded-2xl bg-white border border-neutral-200 shadow-sm p-5">
