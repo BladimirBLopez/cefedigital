@@ -49,7 +49,6 @@ async function traerProductos({
       where p.activo
         and (p.proveedor is null or p.proveedor_disponible = true)
         and p.proveedor is distinct from 'central_one'
-        and (p.tipo is distinct from 'cuenta' or exists (select 1 from planes pl where pl.producto_id = p.id and pl.activo))
         and (${nombres}::text[] is null or p.categoria = any(${nombres}::text[]))
         and (${q}::text is null or p.nombre ilike '%' || ${q} || '%')
         and (${soloDestacados}::boolean is not true or p.destacado)
@@ -70,7 +69,6 @@ async function contarProductos({ nombres = null, q = null }) {
     where p.activo
       and (p.proveedor is null or p.proveedor_disponible = true)
       and p.proveedor is distinct from 'central_one'
-      and (p.tipo is distinct from 'cuenta' or exists (select 1 from planes pl where pl.producto_id = p.id and pl.activo))
       and (${nombres}::text[] is null or p.categoria = any(${nombres}::text[]))
       and (${q}::text is null or p.nombre ilike '%' || ${q} || '%')
   `;
@@ -242,7 +240,6 @@ export default async function Home({ searchParams }) {
     where activo
       and (proveedor is null or proveedor_disponible = true)
       and proveedor is distinct from 'central_one'
-      and (productos.tipo is distinct from 'cuenta' or exists (select 1 from planes pl where pl.producto_id = productos.id and pl.activo))
       and categoria is not null
   `;
 
