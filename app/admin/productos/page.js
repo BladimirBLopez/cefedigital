@@ -9,6 +9,7 @@ import ConfirmarForm from "@/components/ConfirmarForm";
 import InterruptorJuego from "@/components/InterruptorJuego";
 import { FiEdit2, FiSearch, FiPlus, FiPackage, FiAlertTriangle } from "react-icons/fi";
 import EstrellaDestacado from "@/components/EstrellaDestacado";
+import BorrarIcono from "@/components/BorrarIcono";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Productos" };
@@ -406,6 +407,7 @@ export default async function Productos({ searchParams }) {
                       <FiEdit2 className="h-3.5 w-3.5" />
                     </Link>
                     <EstrellaDestacado id={p.id} destacado={p.destacado} />
+                    <BorrarIcono id={p.id} nombre={p.nombre} />
                   </div>
                 </div>
               </div>
