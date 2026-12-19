@@ -9,13 +9,10 @@ import { asegurarEsquema } from "@/lib/esquema";
 import { estadoVence } from "@/lib/vence";
 import { editarProducto } from "../../actions";
 import BorrarSiLibre from "@/components/BorrarSiLibre";
+import { campo, tarjeta, rotulo, titulo } from "@/lib/estilos-admin";
 
 export const dynamic = "force-dynamic";
 
-const campo = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-4 py-3 outline-none focus:border-acento";
-const tarjeta = "rounded-2xl bg-white border border-neutral-200 p-4 space-y-3";
-const rotulo = "block text-xs font-medium text-neutral-500";
-const titulo = "text-sm font-semibold text-marino";
 
 const TIPOS = { clave: "Clave o licencia", cuenta: "Cuenta con planes", recarga: "Recarga con ID" };
 const PROVEEDORES = {

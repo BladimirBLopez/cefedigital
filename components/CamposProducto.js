@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import TarifasCuenta from "@/components/TarifasCuenta";
+import { campo } from "@/lib/estilos-admin";
 
-const campo = "w-full rounded-xl bg-neutral-100 border border-neutral-300 px-4 py-3 outline-none focus:border-acento";
 
 export default function CamposProducto({ tipo = "", campoCliente = "", duracion = "", conPlan = false, sinDuracion = false }) {
   const [t, setT] = useState(tipo || "");
