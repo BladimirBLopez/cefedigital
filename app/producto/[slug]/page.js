@@ -114,6 +114,7 @@ export default async function Producto({
         from productos p2
         where p2.activo and (p2.proveedor is null or p2.proveedor_disponible = true)
           and p2.proveedor is distinct from 'central_one'
+          and (p2.tipo is distinct from 'cuenta' or exists (select 1 from planes pl where pl.producto_id = p2.id and pl.activo))
         order by p2.id desc
         limit 300
       `;
