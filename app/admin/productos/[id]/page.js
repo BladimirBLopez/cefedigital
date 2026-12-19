@@ -32,25 +32,6 @@ const ERRORES = {
 
 const bs = (n) => "Bs " + Number(n || 0).toFixed(2);
 
-function Kpi({ t, v, s }) {
-  return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-3 text-center">
-      <p className="text-[11px] text-neutral-500">{t}</p>
-      <p className="mt-0.5 text-sm font-semibold text-marino">{v}</p>
-      {s ? <p className="text-[10px] text-neutral-500">{s}</p> : null}
-    </div>
-  );
-}
-
-function Dato({ k, v }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-[11px] text-neutral-500">{k}</dt>
-      <dd className="truncate font-medium text-neutral-800">{v}</dd>
-    </div>
-  );
-}
-
 export default async function EditarProducto({ params, searchParams }) {
   await asegurarEsquema();
   const { id: idTxt } = await params;
@@ -94,13 +75,6 @@ export default async function EditarProducto({ params, searchParams }) {
 
   const etiqueta = PROVEEDORES[p.proveedor] || PROPIO;
   const volver = "/admin/productos?prov=" + (PROVEEDORES[p.proveedor] ? p.proveedor : "propio");
-  const costo =
-    p.proveedor === "streamzone" ? p.costo_proveedor_bs
-    : p.proveedor === "central_one" ? p.costo_proveedor_bs_central_one
-    : null;
-  const ganancia = costo > 0 ? p.precio - costo : null;
-  const sobreCosto = costo > 0 ? Math.round((ganancia / costo) * 100) : null;
-  const stockTxt = p.proveedor_disponible ? String(p.stock_proveedor ?? "Disponible") : "Sin stock";
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6">
@@ -128,42 +102,8 @@ export default async function EditarProducto({ params, searchParams }) {
           </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-3 gap-2">
-          <Kpi t={planes.length > 0 ? "Desde" : "Precio"} v={bs(p.precio)} />
-          <Kpi t="Costo" v={costo > 0 ? bs(costo) : "—"} />
-          <Kpi t="Ganancia" v={ganancia !== null ? bs(ganancia) : "—"} s={sobreCosto !== null ? sobreCosto + "% sobre costo" : ""} />
-        </div>
-
         {ERRORES[sp?.error] && (
           <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{ERRORES[sp.error]}</p>
-        )}
-
-        {p.proveedor && (
-          <section className={tarjeta + " mb-4"}>
-            <h2 className={titulo}>Datos del proveedor · {etiqueta.texto}</h2>
-            <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-              <Dato k="Código" v={p.proveedor_codigo || "—"} />
-              <Dato k="Disponibilidad" v={stockTxt} />
-              {p.proveedor === "streamzone" && (
-                <>
-                  <Dato k="Costo COP" v={Number(p.costo_proveedor_cop || 0).toFixed(2)} />
-                  <Dato k="Costo Bs" v={Number(p.costo_proveedor_bs || 0).toFixed(4)} />
-                </>
-              )}
-              {p.proveedor === "central_one" && (
-                <>
-                  <Dato k="Juego" v={p.central_one_family_name || "—"} />
-                  <Dato k="Región" v={p.central_one_region || "General"} />
-                  <Dato k="Costo USD" v={Number(p.costo_proveedor_usd || 0).toFixed(4)} />
-                  <Dato k="Costo Bs" v={Number(p.costo_proveedor_bs_central_one || 0).toFixed(4)} />
-                  <Dato k="Pide datos del jugador" v={p.central_one_requires_target ? "Sí" : "No"} />
-                </>
-              )}
-              <Dato k="Precio sugerido" v={bs(p.precio_sugerido)} />
-              <Dato k="Precio" v={p.precio_manual ? "Manual protegido" : "Automático " + Number(p.margen_porcentaje || 20) + "%"} />
-              <Dato k="Última sincronización" v={p.sync || "—"} />
-            </dl>
-          </section>
         )}
 
         <form action={editarProducto} className="space-y-4">
