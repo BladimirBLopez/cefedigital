@@ -4,7 +4,6 @@ import { sql } from "@/lib/db";
 import SubirFoto from "@/components/SubirFoto";
 import CamposProducto from "@/components/CamposProducto";
 import SelectorCategoria from "@/components/SelectorCategoria";
-import Interruptor from "@/components/Interruptor";
 import { asegurarEsquema } from "@/lib/esquema";
 import { estadoVence } from "@/lib/vence";
 import { editarProducto } from "../../actions";
@@ -81,11 +80,6 @@ export default async function EditarProducto({ params, searchParams }) {
         <Link href={volver} className="text-xs text-marino hover:underline">← Productos · {etiqueta.texto}</Link>
 
         <div className="mt-2 mb-4 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3">
-          {p.imagen_url ? (
-            <img src={p.imagen_url} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-neutral-100 object-cover" />
-          ) : (
-            <div className="h-14 w-14 shrink-0 rounded-xl bg-neutral-100" />
-          )}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-semibold">{p.nombre}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -95,10 +89,6 @@ export default async function EditarProducto({ params, searchParams }) {
                 <span className={"rounded-full px-2 py-0.5 text-[11px] " + ev.clase}>{ev.texto}</span>
               )}
             </div>
-          </div>
-          <div className="shrink-0 text-center">
-            <Interruptor id={p.id} activo={p.activo} />
-            <p className="mt-1 text-[10px] text-neutral-500">{p.activo ? "A la venta" : "Oculto"}</p>
           </div>
         </div>
 
