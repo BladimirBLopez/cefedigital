@@ -3,7 +3,6 @@ import Link from "next/link";
 import { sql } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { asegurarEsquema } from "@/lib/esquema";
-import AdminNav from "@/components/AdminNav";
 import SubirFoto from "@/components/SubirFoto";
 
 
@@ -57,7 +56,6 @@ export default async function FichaJuego({ params, searchParams }) {
 
   return (
     <>
-      <AdminNav />
       <main className="mx-auto max-w-2xl px-4 py-6">
         <Link href="/admin/productos?prov=central_one" className="mb-3 block text-xs text-marino hover:underline">← Productos · Central One</Link>
 
